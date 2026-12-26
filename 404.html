@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kalkulator Paket Wisata & Manajemen Harga Biro</title>
-  
+  <title>NEW-VAZILA — Kalkulator Estimasi Paket Wisata & Manajemen RAB</title>
+
   <!-- Google Fonts: Plus Jakarta Sans & Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  
+
   <!-- Tailwind CSS via CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -43,7 +43,7 @@
   <!-- Toast Notification Container (Pengganti alert) -->
   <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
 
-  <!-- Header Navigasi Utama -->
+  <!-- Header Navigasi Utama (Bersih tanpa tombol Admin di halaman Klien) -->
   <header class="bg-navy-900 text-white sticky top-0 z-40 shadow-lg border-b border-navy-800">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
       <!-- Brand / Logo Biro Wisata -->
@@ -54,10 +54,10 @@
           </svg>
         </div>
         <div class="truncate">
-          <h1 id="header-brand-name" class="font-display font-bold text-base sm:text-lg tracking-tight text-white truncate">Vazila Tour & Travel</h1>
+          <h1 id="header-brand-name" class="font-display font-bold text-base sm:text-lg tracking-tight text-white truncate">NEW-VAZILA</h1>
           <div class="flex items-center gap-1.5 text-xs text-slate-300">
             <span id="sync-status-dot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
-            <span id="sync-status-text" class="truncate">Tarif Lokal Aktif</span>
+            <span id="sync-status-text" class="truncate">Simulasi Estimasi Paket Wisata</span>
           </div>
         </div>
       </div>
@@ -83,7 +83,7 @@
             Kalkulator Estimasi Instan & Transparan
           </span>
           <h2 class="font-display text-2xl sm:text-3xl font-bold leading-tight">Rencanakan Perjalanan Rombongan Anda dalam Hitungan Detik</h2>
-          <p class="text-slate-200 text-sm sm:text-base mt-2">Pilih kota tujuan, objek wisata, jumlah peserta, dan opsi menginap. Sistem otomatis menyesuaikan jenis armada paling efisien dan menghitung estimasi biaya per orang.</p>
+          <p class="text-slate-200 text-sm sm:text-base mt-2">Pilih kota keberangkatan, kota tujuan, objek wisata, armada pilihan, dan opsi menginap. Sistem otomatis menghitung rute tol dan estimasi biaya per orang.</p>
         </div>
         <div class="hidden lg:block absolute right-8 bottom-0 opacity-10 pointer-events-none">
           <svg class="w-56 h-56 text-white" fill="currentColor" viewBox="0 0 24 24">
@@ -94,55 +94,80 @@
 
       <!-- Grid 2 Kolom Desktop: Kiri Form Konfigurasi, Kanan Hasil Estimasi Sticky -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
-        
+
         <!-- KOLOM KIRI: Form Konfigurasi Perjalanan -->
         <div class="lg:col-span-7 space-y-6">
-          
-          <!-- Step 1: Destinasi & Objek Wisata -->
+
+          <!-- Langkah 1: Rute Perjalanan (Kota Asal & Kota Tujuan) -->
           <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200/80">
             <div class="flex items-center gap-3 mb-4">
               <span class="w-8 h-8 rounded-lg bg-teal-50 text-teal-700 font-display font-bold text-sm flex items-center justify-center border border-teal-200">1</span>
               <div>
-                <h3 class="font-display font-bold text-lg text-slate-900">Tujuan Destinasi & Objek Wisata</h3>
-                <p class="text-xs text-slate-500">Pilih kota tujuan dan centang destinasi yang ingin dikunjungi</p>
+                <h3 class="font-display font-bold text-lg text-slate-900">Rute Perjalanan (Kota Asal & Tujuan)</h3>
+                <p class="text-xs text-slate-500">Pilih kota keberangkatan dan kota tujuan untuk menyesuaikan rute tol otomatis</p>
               </div>
             </div>
 
-            <div class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label for="client-city-select" class="block text-sm font-semibold text-slate-700 mb-1.5">Kota Tujuan Wisata</label>
-                <select id="client-city-select" onchange="handleCityChange()" class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm font-medium text-slate-900 focus:border-teal-600 focus:ring-2 focus:ring-teal-500/20 outline-none transition">
+                <label for="client-origin-select" class="block text-sm font-semibold text-slate-700 mb-1.5">Kota Asal Keberangkatan</label>
+                <select id="client-origin-select" onchange="handleRouteChange()" class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm font-medium text-slate-900 focus:border-teal-600 focus:ring-2 focus:ring-teal-500/20 outline-none transition">
                   <!-- Diisi dinamis oleh JS -->
                 </select>
               </div>
 
               <div>
-                <div class="flex items-center justify-between mb-2">
-                  <label class="block text-sm font-semibold text-slate-700">Pilihan Objek Wisata</label>
-                  <span id="selected-attractions-count" class="text-xs font-medium text-teal-700 bg-teal-50 px-2.5 py-0.5 rounded-full">0 dipilih</span>
-                </div>
-                <div id="client-attractions-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                  <!-- Checklist objek wisata diisi dinamis oleh JS -->
-                </div>
+                <label for="client-city-select" class="block text-sm font-semibold text-slate-700 mb-1.5">Kota Tujuan Utama</label>
+                <select id="client-city-select" onchange="handleCityChange()" class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm font-medium text-slate-900 focus:border-teal-600 focus:ring-2 focus:ring-teal-500/20 outline-none transition">
+                  <!-- Diisi dinamis oleh JS -->
+                </select>
+              </div>
+            </div>
+
+            <!-- Info Jalur Tol & Gerbang Otomatis -->
+            <div class="mt-4 bg-slate-50 border border-slate-200/90 rounded-xl p-3.5 flex items-start gap-2.5">
+              <svg class="w-5 h-5 text-teal-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
+              </svg>
+              <div class="text-xs text-slate-600 leading-relaxed">
+                <span id="client-route-summary" class="font-semibold text-slate-800">Rute: Pekalongan / Bojong ↔ Semarang • GT Pekalongan - GT Kalikangkung - Banyumanik / Bawen</span>
               </div>
             </div>
           </div>
 
-          <!-- Step 2: Jumlah Peserta & Pendamping -->
+          <!-- Langkah 2: Pilihan Objek Wisata di Kota Tujuan -->
           <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200/80">
             <div class="flex items-center gap-3 mb-4">
               <span class="w-8 h-8 rounded-lg bg-teal-50 text-teal-700 font-display font-bold text-sm flex items-center justify-center border border-teal-200">2</span>
-              <div>
-                <h3 class="font-display font-bold text-lg text-slate-900">Jumlah Peserta Rombongan</h3>
-                <p class="text-xs text-slate-500">Semakin banyak peserta dalam 1 kapasitas armada, harga per orang makin hemat</p>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between gap-2">
+                  <h3 class="font-display font-bold text-lg text-slate-900">Pilihan Objek Wisata</h3>
+                  <span id="selected-attractions-count" class="text-xs font-medium text-teal-700 bg-teal-50 px-2.5 py-0.5 rounded-full shrink-0">0 dipilih</span>
+                </div>
+                <p class="text-xs text-slate-500">Centang destinasi wisata di kota tujuan yang ingin dikunjungi</p>
               </div>
             </div>
 
-            <div class="space-y-5">
-              <!-- Peserta Bayar -->
+            <div id="client-attractions-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <!-- Checklist objek wisata diisi dinamis oleh JS -->
+            </div>
+          </div>
+
+          <!-- Langkah 3: Jumlah Peserta & Pilihan Armada Transportasi -->
+          <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200/80 space-y-6">
+            <div>
+              <div class="flex items-center gap-3 mb-4">
+                <span class="w-8 h-8 rounded-lg bg-teal-50 text-teal-700 font-display font-bold text-sm flex items-center justify-center border border-teal-200">3</span>
+                <div>
+                  <h3 class="font-display font-bold text-lg text-slate-900">Jumlah Peserta & Pilihan Armada</h3>
+                  <p class="text-xs text-slate-500">Semakin banyak peserta dalam 1 kapasitas kendaraan, harga per orang semakin hemat</p>
+                </div>
+              </div>
+
+              <!-- Input & Slider Jumlah Peserta (Tanpa penyebutan FOC) -->
               <div>
                 <div class="flex items-center justify-between mb-2">
-                  <label for="client-pax-input" class="text-sm font-semibold text-slate-700">Jumlah Peserta</label>
+                  <label for="client-pax-input" class="text-sm font-semibold text-slate-700">Jumlah Peserta Rombongan</label>
                   <div class="flex items-center gap-1.5">
                     <input type="number" id="client-pax-input" min="5" max="300" value="45" oninput="syncPaxFromInput(this.value)" class="w-20 text-right font-bold text-base text-teal-800 bg-teal-50/60 border border-teal-300 rounded-lg px-2.5 py-1 focus:outline-none focus:ring-2 focus:ring-teal-500" />
                     <span class="text-sm font-medium text-slate-600">Orang</span>
@@ -150,32 +175,25 @@
                 </div>
                 <input type="range" id="client-pax-slider" min="5" max="300" value="45" oninput="syncPaxFromSlider(this.value)" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-teal-600" />
                 <div class="flex justify-between text-[11px] text-slate-400 mt-1 font-medium">
-                  <span>5 Org (Hiace)</span>
-                  <span>20 Org (Medium Bus)</span>
-                  <span>50 Org (Big Bus)</span>
+                  <span>5 Org</span>
+                  <span>20 Org</span>
+                  <span>50 Org</span>
                   <span>150</span>
                   <span>300</span>
                 </div>
               </div>
             </div>
-          </div>
 
-          <!-- Step 3: Pilihan Armada Transportasi (Otomatis atau Pilih Manual) -->
-          <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200/80">
-            <div class="flex items-center gap-3 mb-4">
-              <span class="w-8 h-8 rounded-lg bg-teal-50 text-teal-700 font-display font-bold text-sm flex items-center justify-center border border-teal-200">3</span>
-              <div>
-                <h3 class="font-display font-bold text-lg text-slate-900">Pilihan Armada Transportasi</h3>
-                <p class="text-xs text-slate-500">Pilih jenis kendaraan yang diinginkan atau biarkan sistem memilih yang paling efisien</p>
+            <!-- Pilihan Armada Transportasi (4 Kartu Interaktif) -->
+            <div class="pt-4 border-t border-slate-100">
+              <label class="block text-sm font-semibold text-slate-700 mb-2.5">Pilih Jenis Armada Kendaraan</label>
+              <div id="client-fleet-options" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <!-- Diisi dinamis oleh JS -->
               </div>
             </div>
-
-            <div id="client-fleet-options" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <!-- Kartu pilihan armada diisi dinamis oleh JS -->
-            </div>
           </div>
 
-          <!-- Step 4: Opsi Menginap / One-Day Trip -->
+          <!-- Langkah 4: Opsi Menginap & Tipe Kamar -->
           <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200/80">
             <div class="flex items-center gap-3 mb-4">
               <span class="w-8 h-8 rounded-lg bg-teal-50 text-teal-700 font-display font-bold text-sm flex items-center justify-center border border-teal-200">4</span>
@@ -195,7 +213,7 @@
                 </div>
                 <div>
                   <div class="font-bold text-sm text-slate-900">Tidak Menginap (One-Day Trip)</div>
-                  <div class="text-xs text-slate-500 mt-0.5">Durasi 1 Hari • Kamar Hotel Rp 0</div>
+                  <div class="text-xs text-slate-500 mt-0.5">Durasi 1 Hari • Makan 2x • Kamar Hotel Rp 0</div>
                 </div>
               </button>
 
@@ -206,20 +224,20 @@
                   </svg>
                 </div>
                 <div>
-                  <div class="font-bold text-sm text-slate-900">Menginap di Hotel</div>
-                  <div class="text-xs text-slate-500 mt-0.5">Atur jumlah malam & kapasitas kamar</div>
+                  <div class="font-bold text-sm text-slate-900">Menginap</div>
+                  <div class="text-xs text-slate-500 mt-0.5">Atur jumlah malam & kapasitas kamar hotel</div>
                 </div>
               </button>
             </div>
 
-            <!-- Sub-panel Menginap (Muncul jika Menginap aktif) -->
+            <!-- Sub-panel Menginap -->
             <div id="stay-subpanel" class="hidden mt-4 pt-4 border-t border-slate-200/80 space-y-4 bg-slate-50/80 p-4 rounded-xl">
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label for="client-nights-input" class="block text-xs font-semibold text-slate-700 mb-1">Jumlah Malam Menginap</label>
                   <select id="client-nights-input" onchange="recalculateAll()" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-800 focus:border-teal-600 outline-none">
-                    <option value="1">1 Malam (2 Hari 1 Malam)</option>
-                    <option value="2" selected>2 Malam (3 Hari 2 Malam)</option>
+                    <option value="1" selected>1 Malam (2 Hari 1 Malam)</option>
+                    <option value="2">2 Malam (3 Hari 2 Malam)</option>
                     <option value="3">3 Malam (4 Hari 3 Malam)</option>
                     <option value="4">4 Malam (5 Hari 4 Malam)</option>
                     <option value="5">5 Malam (6 Hari 5 Malam)</option>
@@ -228,28 +246,28 @@
                 <div>
                   <label for="client-room-type" class="block text-xs font-semibold text-slate-700 mb-1">Tipe & Kapasitas Kamar</label>
                   <select id="client-room-type" onchange="recalculateAll()" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-800 focus:border-teal-600 outline-none">
-                    <option value="2">Twin Share (2 Org / Kamar)</option>
-                    <option value="3" selected>Triple Share (3 Org / Kamar)</option>
-                    <option value="4">Quad Share (4 Org / Kamar)</option>
+                    <option value="2">Twin (2 Orang / Kamar)</option>
+                    <option value="3" selected>Triple (3 Orang / Kamar)</option>
+                    <option value="4">Quad (4 Orang / Kamar)</option>
                   </select>
                 </div>
               </div>
               <div class="flex items-center justify-between text-xs bg-white px-3.5 py-2.5 rounded-lg border border-slate-200">
                 <span class="text-slate-600">Kebutuhan Kamar Peserta Otomatis:</span>
-                <span id="client-room-calc-info" class="font-bold text-teal-800">15 Kamar (Tarif Hotel Kota: Rp 500.000/mlm)</span>
+                <span id="client-room-calc-info" class="font-bold text-teal-800">15 Kamar (Tarif Hotel Kota: Rp 460.000/mlm)</span>
               </div>
             </div>
           </div>
         </div>
 
         <!-- KOLOM KANAN: Kartu Hasil Estimasi Harga Sticky -->
-        <div class="lg:col-span-5 lg:sticky lg:top-22 space-y-5">
+        <div class="lg:col-span-5 lg:sticky lg:top-20 space-y-5">
           <div class="bg-white rounded-2xl shadow-lg border border-slate-200 overflow-hidden">
-            
+
             <!-- Header Kartu Estimasi -->
             <div class="bg-navy-900 p-6 text-white">
               <div class="flex items-center justify-between text-xs text-slate-300 mb-1">
-                <span>Estimasi Investasi Per Peserta</span>
+                <span>Estimasi Biaya Per Orang</span>
                 <span id="summary-duration-badge" class="px-2.5 py-0.5 rounded-full bg-teal-500/20 text-teal-300 font-semibold border border-teal-400/30">1 Hari (One-Day Trip)</span>
               </div>
               <div class="flex items-baseline gap-1.5 mt-1">
@@ -262,7 +280,7 @@
               </div>
             </div>
 
-            <!-- Kartu Armada Otomatis (Smart Fleet Auto-Selection) -->
+            <!-- Kartu Ringkasan Armada Terpilih -->
             <div class="p-5 bg-teal-50/70 border-b border-teal-100">
               <div class="flex items-start gap-3">
                 <div class="w-10 h-10 rounded-xl bg-teal-600 text-white flex items-center justify-center shrink-0 shadow-sm">
@@ -286,7 +304,7 @@
 
             <!-- Daftar Fasilitas Termasuk (Include) -->
             <div class="p-6 space-y-4">
-              <h4 class="font-display font-bold text-sm text-slate-900 uppercase tracking-wider">Fasilitas Sudah Termasuk (Include)</h4>
+              <h4 class="font-display font-bold text-sm text-slate-900 uppercase tracking-wider">Fasilitas Termasuk (Include)</h4>
               <ul id="client-includes-list" class="space-y-2.5 text-sm text-slate-700">
                 <!-- Diisi dinamis oleh JS -->
               </ul>
@@ -294,10 +312,10 @@
               <!-- Tombol CTA WhatsApp -->
               <div class="pt-3">
                 <button type="button" onclick="sendWhatsAppQuote()" class="w-full py-3.5 px-5 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white font-display font-bold text-sm sm:text-base shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2.5">
-                  <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                  <svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24">
                     <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
                   </svg>
-                  <span>Kirim Penawaran & Kunci Jadwal via WhatsApp</span>
+                  <span>Tanya Detail & Kunci Jadwal via WhatsApp</span>
                 </button>
                 <p class="text-[11px] text-center text-slate-400 mt-2">*Harga bersifat estimasi dinamis & dapat disesuaikan kembali saat konsultasi jadwal.</p>
               </div>
@@ -309,10 +327,10 @@
     </section>
 
     <!-- ========================================================= -->
-    <!-- VIEW 2: HALAMAN ADMIN & MANAJEMEN HARGA                   -->
+    <!-- VIEW 2: HALAMAN ADMIN & MANAJEMEN HARGA (/adminvazila)    -->
     <!-- ========================================================= -->
     <section id="view-admin" class="hidden space-y-6">
-      
+
       <!-- Sub-View 2A: Gate Login PIN Admin -->
       <div id="admin-login-gate" class="max-w-md mx-auto my-8 bg-white rounded-2xl p-6 sm:p-8 shadow-md border border-slate-200 text-center">
         <div class="w-14 h-14 rounded-2xl bg-navy-900 text-amber-400 flex items-center justify-center mx-auto mb-4 shadow">
@@ -320,13 +338,13 @@
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
           </svg>
         </div>
-        <h2 class="font-display font-bold text-xl text-slate-900">Akses Panel Admin Biro Wisata</h2>
-        <p class="text-sm text-slate-500 mt-1">Masukkan PIN untuk mengelola HPP, margin keuntungan, tarif armada, dan sinkronisasi Google Sheets.</p>
-        
+        <h2 class="font-display font-bold text-xl text-slate-900">Akses Panel Admin NEW-VAZILA</h2>
+        <p class="text-sm text-slate-500 mt-1">Masukkan PIN untuk mengelola tarif tol lintas kota, HPP, margin keuntungan, FOC internal, dan sinkronisasi Google Sheets.</p>
+
         <form onsubmit="handleAdminLogin(event)" class="mt-6 space-y-4">
           <div>
             <input type="password" id="admin-pin-input" maxlength="8" placeholder="••••" class="w-full text-center tracking-[0.5em] font-bold text-2xl py-3 px-4 rounded-xl border border-slate-300 focus:border-teal-600 focus:ring-2 focus:ring-teal-500/20 outline-none" required />
-            <p class="text-xs text-teal-700 font-medium mt-2 bg-teal-50 py-1 px-3 rounded-lg inline-block">PIN Demo: <strong>1234</strong></p>
+            <p class="text-xs text-teal-700 font-medium mt-2 bg-teal-50 py-1 px-3 rounded-lg inline-block">PIN Default: <strong>1234</strong></p>
           </div>
           <button type="submit" class="w-full py-3 px-4 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-display font-bold text-sm transition shadow">
             Buka Dashboard Admin
@@ -339,12 +357,12 @@
 
       <!-- Sub-View 2B: Dashboard Utama Admin -->
       <div id="admin-dashboard" class="hidden space-y-6">
-        
+
         <!-- Top Action Bar Admin -->
         <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <h2 class="font-display font-bold text-xl text-slate-900">Manajemen Harga RAB & Sinkronisasi Spreadsheet</h2>
-            <p class="text-xs text-slate-500">Setiap perubahan harga yang disimpan langsung memperbarui kalkulator di halaman Simulasi Klien.</p>
+            <h2 class="font-display font-bold text-xl text-slate-900">Manajemen Harga RAB & Tarif Tol Lintas Kota</h2>
+            <p class="text-xs text-slate-500">Perubahan yang disimpan langsung memperbarui kalkulator estimasi klien.</p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
             <button type="button" onclick="saveAdminChanges()" class="px-4 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs sm:text-sm font-bold shadow-sm transition flex items-center gap-1.5">
@@ -352,10 +370,10 @@
               <span>Simpan Semua Perubahan</span>
             </button>
             <button type="button" onclick="resetToDefaultData()" class="px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-semibold transition">
-              Reset ke Harga Default
+              Reset ke Default
             </button>
             <button type="button" onclick="goToClientView()" class="px-3.5 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs sm:text-sm font-semibold transition">
-              &larr; Halaman Klien
+              &larr; Kembali ke Halaman Klien
             </button>
             <button type="button" onclick="logoutAdmin()" class="px-3.5 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs sm:text-sm font-semibold transition">
               Keluar
@@ -363,129 +381,171 @@
           </div>
         </div>
 
-        <!-- 1. PANEL RAHASIA: ANALISIS PROFIT & BEP SIMULASI AKTIF -->
+        <!-- 1. PANEL RAHASIA: ANALISIS PROFIT, HPP & BEP SIMULASI AKTIF -->
         <div class="bg-gradient-to-br from-navy-900 to-navy-950 rounded-2xl p-5 sm:p-6 text-white shadow-md border border-navy-800">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <h3 class="font-display font-bold text-base sm:text-lg text-amber-400">Analisis Rahasia Biro (Berdasarkan Simulasi Klien Aktif)</h3>
-            <span id="admin-active-sim-label" class="text-xs text-slate-300">Yogyakarta • 45 Peserta (+2 FOC Internal) • Tidak Menginap</span>
+            <h3 class="font-display font-bold text-base sm:text-lg text-amber-400">Analisis Rahasia Biro (Simulasi Klien Aktif)</h3>
+            <span id="admin-active-sim-label" class="text-xs text-slate-300">Pekalongan / Bojong &rarr; Semarang • 45 Peserta (+2 FOC Internal)</span>
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5 mt-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 mt-4">
             <div class="bg-white/5 rounded-xl p-4 border border-white/10">
-              <div class="text-xs text-slate-300">Komposisi Kursi & FOC</div>
+              <div class="text-xs text-slate-300">Komposisi Kursi & FOC Internal</div>
               <div id="admin-metric-pax-foc" class="font-display font-bold text-base sm:text-lg text-white mt-1">45 + 2 FOC</div>
               <div id="admin-metric-seat-usage" class="text-[11px] text-slate-400 mt-1">Total 47 kursi terpakai</div>
             </div>
             <div class="bg-white/5 rounded-xl p-4 border border-white/10">
-              <div class="text-xs text-slate-300">Total HPP Dasar</div>
-              <div id="admin-metric-base-hpp" class="font-display font-bold text-base sm:text-lg text-white mt-1">Rp 0</div>
-              <div id="admin-metric-fixed-var" class="text-[11px] text-slate-400 mt-1">Tetap: Rp 0 | Var: Rp 0</div>
-            </div>
-            <div class="bg-white/5 rounded-xl p-4 border border-white/10">
               <div class="text-xs text-slate-300">Total HPP Proyeksi (+Buffer)</div>
               <div id="admin-metric-proj-hpp" class="font-display font-bold text-base sm:text-lg text-amber-300 mt-1">Rp 0</div>
-              <div id="admin-metric-buffer-val" class="text-[11px] text-slate-400 mt-1">Cadangan Kenaikan: Rp 0</div>
+              <div id="admin-metric-base-hpp-sub" class="text-[11px] text-slate-400 mt-1">HPP Dasar: Rp 0 • Tol PP: Rp 0</div>
             </div>
             <div class="bg-emerald-500/10 rounded-xl p-4 border border-emerald-400/30">
-              <div class="text-xs text-emerald-200">Estimasi Profit Bersih Biro</div>
+              <div class="text-xs text-emerald-200">Estimasi Profit Bersih Aktual</div>
               <div id="admin-metric-net-profit" class="font-display font-bold text-base sm:text-lg text-emerald-400 mt-1">Rp 0</div>
               <div id="admin-metric-actual-margin" class="text-[11px] text-emerald-200/80 mt-1">Margin Aktual: 0%</div>
             </div>
             <div class="bg-teal-500/10 rounded-xl p-4 border border-teal-400/30">
-              <div class="text-xs text-teal-200">Break-Even Point (BEP)</div>
+              <div class="text-xs text-teal-200">BEP Minimal Peserta</div>
               <div id="admin-metric-bep" class="font-display font-bold text-base sm:text-lg text-teal-300 mt-1">0 Peserta</div>
-              <div class="text-[11px] text-teal-200/80 mt-1">Minimal peserta agar tidak rugi</div>
+              <div class="text-[11px] text-teal-200/80 mt-1">Titik impas menutup biaya tetap</div>
             </div>
           </div>
         </div>
 
-        <!-- 2. SINKRONISASI GOOGLE SHEETS CSV -->
-        <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 space-y-4">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <!-- Sub-Tab Navigasi Editor Admin -->
+        <div class="flex flex-wrap gap-2 bg-white p-2 rounded-2xl border border-slate-200 shadow-xs">
+          <button type="button" onclick="switchAdminSubTab('params')" id="subtab-btn-params" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-navy-900 text-white transition">
+            1. Parameter Bisnis & FOC
+          </button>
+          <button type="button" onclick="switchAdminSubTab('tolls')" id="subtab-btn-tolls" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 transition">
+            2. Matriks Tarif Tol Antar-Kota (30 Rute)
+          </button>
+          <button type="button" onclick="switchAdminSubTab('fleets')" id="subtab-btn-fleets" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 transition">
+            3. Tarif Armada & Operasional
+          </button>
+          <button type="button" onclick="switchAdminSubTab('destinations')" id="subtab-btn-destinations" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 transition">
+            4. Destinasi, Hotel & Tiket Wisata
+          </button>
+          <button type="button" onclick="switchAdminSubTab('sync')" id="subtab-btn-sync" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 transition">
+            5. Sinkronisasi Google Sheets
+          </button>
+        </div>
+
+        <!-- SUB-TAB 1: PARAMETER BISNIS, FOC & KONTAK -->
+        <div id="admin-subtab-params" class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 space-y-5">
+          <h3 class="font-display font-bold text-base sm:text-lg text-slate-900 border-b border-slate-100 pb-3">Parameter Bisnis, Margin, Kontak & FOC Internal</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 text-sm">
             <div>
-              <h3 class="font-display font-bold text-base sm:text-lg text-slate-900 flex items-center gap-2">
-                <svg class="w-5 h-5 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-                <span>Sinkronisasi Langsung ke Google Sheets (CSV Live Sync)</span>
-              </h3>
-              <p class="text-xs text-slate-500 mt-0.5">Hubungkan spreadsheet RAB Anda agar perubahan harga di Google Sheets otomatis masuk ke website ini.</p>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Nama Biro Wisata</label>
+              <input type="text" id="cfg-brandName" class="w-full rounded-lg border border-slate-300 px-3 py-2 font-medium" />
             </div>
-            <button type="button" onclick="downloadTemplateCSV()" class="px-3.5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-bold transition flex items-center gap-1.5 self-start">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
-              <span>Download Template CSV</span>
-            </button>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">No. WhatsApp Admin (628...)</label>
+              <input type="text" id="cfg-whatsapp" class="w-full rounded-lg border border-slate-300 px-3 py-2 font-medium" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">PIN Akses Admin (/adminvazila)</label>
+              <input type="text" id="cfg-adminPin" maxlength="8" class="w-full rounded-lg border border-slate-300 px-3 py-2 font-mono font-bold" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Buffer Kenaikan Harga (%)</label>
+              <input type="number" step="0.1" id="cfg-bufferPercent" class="w-full rounded-lg border border-slate-300 px-3 py-2 font-bold text-amber-700" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Target Margin Keuntungan (%)</label>
+              <input type="number" step="0.1" id="cfg-marginPercent" class="w-full rounded-lg border border-slate-300 px-3 py-2 font-bold text-emerald-700" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Tarif PPN Biro Wisata (%)</label>
+              <input type="number" step="0.1" id="cfg-ppnPercent" class="w-full rounded-lg border border-slate-300 px-3 py-2 font-medium" />
+            </div>
           </div>
 
-          <div class="flex flex-col sm:flex-row gap-2.5">
-            <input type="url" id="admin-gsheet-url" placeholder="Tempel link Google Sheets Published CSV (https://docs.google.com/spreadsheets/d/.../pub?output=csv)" class="flex-1 rounded-xl border border-slate-300 px-3.5 py-2.5 text-xs sm:text-sm focus:border-teal-600 outline-none" />
-            <button type="button" onclick="syncFromGoogleSheets()" class="px-5 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs sm:text-sm font-bold transition shrink-0">
-              Sinkronkan Sekarang
-            </button>
-          </div>
-          <p class="text-[11px] text-slate-500 bg-slate-50 p-3 rounded-xl border border-slate-200/80">
-            <strong>Cara menghubungkan:</strong> Unduh Template CSV di samping &rarr; Unggah ke Google Sheets &rarr; Klik <em>File &gt; Bagikan &gt; Publikasikan ke web</em> &rarr; Pilih format <strong>CSV</strong> &rarr; Salin tautan dan tempel di kolom atas.
-          </p>
-        </div>
-
-        <!-- 3. PARAMETER BISNIS & TARIF OPERASIONAL -->
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <!-- Parameter Bisnis Global & Skema FOC Internal -->
-          <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 space-y-4">
-            <h3 class="font-display font-bold text-base sm:text-lg text-slate-900 border-b border-slate-100 pb-3">Parameter Bisnis, Margin & Skema FOC Internal</h3>
+          <!-- Pengaturan FOC Khusus Internal Admin -->
+          <div class="bg-amber-50/70 border border-amber-200/80 p-4 rounded-xl space-y-3">
+            <span class="text-xs font-bold text-amber-900 uppercase tracking-wider block">Pengaturan FOC / Pendamping Gratis (Tersembunyi dari Halaman Klien)</span>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
               <div>
-                <label class="block text-xs font-semibold text-slate-600 mb-1">Nama Biro Wisata</label>
-                <input type="text" id="cfg-brandName" class="w-full rounded-lg border border-slate-300 px-3 py-2 font-medium" />
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Metode Hitung FOC Internal</label>
+                <select id="cfg-focMode" onchange="updateFocInputLabel()" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-semibold text-slate-800">
+                  <option value="ratio">Rasio Otomatis (1 FOC per N Peserta)</option>
+                  <option value="fixed">Jumlah Tetap / Manual (Orang)</option>
+                </select>
               </div>
               <div>
-                <label class="block text-xs font-semibold text-slate-600 mb-1">No. WhatsApp Admin (628...)</label>
-                <input type="text" id="cfg-whatsapp" class="w-full rounded-lg border border-slate-300 px-3 py-2 font-medium" />
-              </div>
-              <div>
-                <label class="block text-xs font-semibold text-slate-600 mb-1">Buffer Kenaikan Harga (%)</label>
-                <input type="number" step="0.1" id="cfg-bufferPercent" class="w-full rounded-lg border border-slate-300 px-3 py-2 font-bold text-amber-700" />
-              </div>
-              <div>
-                <label class="block text-xs font-semibold text-slate-600 mb-1">Target Margin Keuntungan (%)</label>
-                <input type="number" step="0.1" id="cfg-marginPercent" class="w-full rounded-lg border border-slate-300 px-3 py-2 font-bold text-emerald-700" />
-              </div>
-              <div>
-                <label class="block text-xs font-semibold text-slate-600 mb-1">Tarif PPN Biro Wisata (%)</label>
-                <input type="number" step="0.1" id="cfg-ppnPercent" class="w-full rounded-lg border border-slate-300 px-3 py-2 font-medium" />
-              </div>
-              <div>
-                <label class="block text-xs font-semibold text-slate-600 mb-1">PIN Akses Admin</label>
-                <input type="text" id="cfg-adminPin" maxlength="8" class="w-full rounded-lg border border-slate-300 px-3 py-2 font-mono font-bold" />
+                <label id="cfg-focValue-label" class="block text-xs font-semibold text-slate-700 mb-1">Kelipatan Peserta per 1 FOC</label>
+                <input type="number" min="0" max="100" id="cfg-focValue" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-bold text-teal-800" />
               </div>
             </div>
+            <p class="text-[11px] text-slate-600">
+              FOC otomatis ditambahkan ke total kursi kendaraan, konsumsi makan, snack, asuransi & suvenir pada perhitungan HPP, tanpa ditampilkan kepada calon klien.
+            </p>
+          </div>
+        </div>
 
-            <!-- Pengaturan FOC Khusus Internal Admin -->
-            <div class="pt-3 border-t border-slate-200/80 bg-amber-50/60 p-3.5 rounded-xl space-y-3">
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-bold text-amber-900 uppercase tracking-wider">Pengaturan FOC / Pendamping Gratis (Tersembunyi dari Klien)</span>
-              </div>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
-                <div>
-                  <label class="block text-xs font-semibold text-slate-700 mb-1">Metode Hitung FOC</label>
-                  <select id="cfg-focMode" onchange="updateFocInputLabel()" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-semibold text-slate-800">
-                    <option value="ratio">Rasio Otomatis (1 FOC per N Peserta)</option>
-                    <option value="fixed">Jumlah Tetap / Manual (Orang)</option>
-                  </select>
-                </div>
-                <div>
-                  <label id="cfg-focValue-label" class="block text-xs font-semibold text-slate-700 mb-1">Kelipatan Peserta per 1 FOC</label>
-                  <input type="number" min="0" max="100" id="cfg-focValue" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-bold text-teal-800" />
-                </div>
-              </div>
-              <p class="text-[11px] text-slate-600 leading-relaxed">
-                Nilai FOC otomatis ditambahkan ke kapasitas kursi armada, konsumsi makan, snack, asuransi & suvenir di balik layar, tanpa ditampilkan kepada klien.
-              </p>
+        <!-- SUB-TAB 2: MATRIKS TARIF TOL & PARKIR PP ANTAR-KOTA (30 RUTE) -->
+        <div id="admin-subtab-tolls" class="hidden bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-3">
+            <div>
+              <h3 class="font-display font-bold text-base sm:text-lg text-slate-900">Matriks Tarif Tol & Parkir PP Antar-Kota (Golongan I)</h3>
+              <p class="text-xs text-slate-500">Edit Tarif Tol 1x Jalan atau Estimasi Parkir PP. Kolom Total Tol & Parkir PP per armada dihitung otomatis.</p>
+            </div>
+            <button type="button" onclick="addTollRoute()" class="px-3.5 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold shadow-sm transition self-start sm:self-auto">
+              + Tambah Rute Tol Baru
+            </button>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="bg-slate-100 text-slate-700 text-[11px] uppercase">
+                  <th class="p-2.5 rounded-tl-lg">Kota Asal</th>
+                  <th class="p-2.5">Kota Tujuan</th>
+                  <th class="p-2.5">Tol 1x Jalan (Rp)</th>
+                  <th class="p-2.5">Tol PP (2x)</th>
+                  <th class="p-2.5">Parkir PP (Rp)</th>
+                  <th class="p-2.5">Total Tol & Parkir PP</th>
+                  <th class="p-2.5">Gerbang / Rute Utama</th>
+                  <th class="p-2.5 rounded-tr-lg text-center">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="admin-toll-table-body" class="divide-y divide-slate-200">
+                <!-- Diisi dinamis oleh JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- SUB-TAB 3: TARIF ARMADA & OPERASIONAL -->
+        <div id="admin-subtab-fleets" class="hidden space-y-6">
+          <!-- Tabel Armada -->
+          <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 space-y-4">
+            <div>
+              <h3 class="font-display font-bold text-base sm:text-lg text-slate-900">Tarif Sewa Armada & Kapasitas Kursi</h3>
+              <p class="text-xs text-slate-500">Digunakan saat klien memilih mode otomatis maupun memilih armada secara langsung.</p>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-sm">
+                <thead>
+                  <tr class="bg-slate-100 text-slate-700 text-xs uppercase">
+                    <th class="p-3 rounded-tl-lg">Kategori Armada</th>
+                    <th class="p-3">Aturan Otomatis</th>
+                    <th class="p-3">Kapasitas / Unit</th>
+                    <th class="p-3">Sewa Armada / Hari (Rp)</th>
+                    <th class="p-3 rounded-tr-lg">Tips Kru / Hari (Rp)</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-fleet-table-body" class="divide-y divide-slate-200">
+                  <!-- Diisi dinamis oleh JS -->
+                </tbody>
+              </table>
             </div>
           </div>
 
           <!-- Tarif Operasional & Konsumsi -->
           <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 space-y-4">
             <h3 class="font-display font-bold text-base sm:text-lg text-slate-900 border-b border-slate-100 pb-3">Tarif Konsumsi, Kru & Perlengkapan (Rp)</h3>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm">
               <div>
                 <label class="block text-xs font-semibold text-slate-600 mb-1">Makan / Pax</label>
                 <input type="number" step="1000" id="op-mealPerPax" class="w-full rounded-lg border border-slate-300 px-3 py-2 font-semibold" />
@@ -515,7 +575,7 @@
                 <input type="number" step="50000" id="op-docPerGroup" class="w-full rounded-lg border border-slate-300 px-3 py-2 font-semibold" />
               </div>
               <div>
-                <label class="block text-xs font-semibold text-slate-600 mb-1">Spanduk & ID / Paket</label>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Spanduk & ID Card / Paket</label>
                 <input type="number" step="25000" id="op-bannerPerGroup" class="w-full rounded-lg border border-slate-300 px-3 py-2 font-semibold" />
               </div>
               <div>
@@ -526,37 +586,12 @@
           </div>
         </div>
 
-        <!-- 4. TABEL TARIF ARMADA -->
-        <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 space-y-4">
-          <div>
-            <h3 class="font-display font-bold text-base sm:text-lg text-slate-900">Tarif Sewa Armada (Pilihan Klien & Deteksi Otomatis)</h3>
-            <p class="text-xs text-slate-500">Klien dapat memilih armada secara manual atau memakai mode otomatis (&lt; 20 orang = Hiace/Elf, 20–49 orang = Medium Bus, &ge; 50 orang = Big Bus).</p>
-          </div>
-          <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse text-sm">
-              <thead>
-                <tr class="bg-slate-100 text-slate-700 text-xs uppercase">
-                  <th class="p-3 rounded-tl-lg">Kategori Armada</th>
-                  <th class="p-3">Rentang Penumpang</th>
-                  <th class="p-3">Kapasitas / Unit</th>
-                  <th class="p-3">Sewa Armada / Hari (Rp)</th>
-                  <th class="p-3">Tol & Parkir / Hari (Rp)</th>
-                  <th class="p-3 rounded-tr-lg">Tips Kru / Hari (Rp)</th>
-                </tr>
-              </thead>
-              <tbody id="admin-fleet-table-body" class="divide-y divide-slate-200">
-                <!-- Diisi dinamis oleh JS -->
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <!-- 5. EDITOR DESTINASI KOTA, HOTEL & TIKET WISATA -->
-        <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 space-y-5">
+        <!-- SUB-TAB 4: DESTINASI KOTA, HOTEL & TIKET WISATA -->
+        <div id="admin-subtab-destinations" class="hidden bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 space-y-5">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-3">
             <div>
               <h3 class="font-display font-bold text-base sm:text-lg text-slate-900">Database Destinasi Kota, Tarif Hotel & Tiket Objek Wisata</h3>
-              <p class="text-xs text-slate-500">Tambah kota tujuan baru, edit tarif kamar hotel per malam, atau kelola objek wisata untuk setiap kota.</p>
+              <p class="text-xs text-slate-500">Tambah kota tujuan baru, edit tarif kamar hotel per malam, atau kelola objek wisata beserta harga tiketnya.</p>
             </div>
             <button type="button" onclick="addDestinationCity()" class="px-3.5 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold shadow-sm transition self-start sm:self-auto">
               + Tambah Kota Tujuan
@@ -568,6 +603,33 @@
           </div>
         </div>
 
+        <!-- SUB-TAB 5: SINKRONISASI GOOGLE SHEETS CSV -->
+        <div id="admin-subtab-sync" class="hidden bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h3 class="font-display font-bold text-base sm:text-lg text-slate-900 flex items-center gap-2">
+                <svg class="w-5 h-5 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                <span>Sinkronisasi Langsung ke Google Sheets (CSV Live Sync)</span>
+              </h3>
+              <p class="text-xs text-slate-500 mt-0.5">Hubungkan spreadsheet RAB Anda agar perubahan harga di Google Sheets otomatis masuk ke website ini.</p>
+            </div>
+            <button type="button" onclick="downloadTemplateCSV()" class="px-3.5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-bold transition flex items-center gap-1.5 self-start">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+              <span>Download Template CSV</span>
+            </button>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-2.5">
+            <input type="url" id="admin-gsheet-url" placeholder="Tempel link Google Sheets Published CSV (https://docs.google.com/spreadsheets/d/.../pub?output=csv)" class="flex-1 rounded-xl border border-slate-300 px-3.5 py-2.5 text-xs sm:text-sm focus:border-teal-600 outline-none" />
+            <button type="button" onclick="syncFromGoogleSheets()" class="px-5 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs sm:text-sm font-bold transition shrink-0">
+              Sinkronkan Sekarang
+            </button>
+          </div>
+          <p class="text-[11px] text-slate-500 bg-slate-50 p-3 rounded-xl border border-slate-200/80">
+            <strong>Cara menghubungkan:</strong> Unduh Template CSV di atas &rarr; Unggah ke Google Sheets &rarr; Klik <em>File &gt; Bagikan &gt; Publikasikan ke web</em> &rarr; Pilih format <strong>CSV</strong> &rarr; Salin tautan dan tempel di kolom input di atas.
+          </p>
+        </div>
+
       </div>
     </section>
 
@@ -576,38 +638,45 @@
   <!-- Footer -->
   <footer class="bg-white border-t border-slate-200 mt-12 py-6 text-center text-xs text-slate-500">
     <div class="max-w-7xl mx-auto px-4">
-      <p>&copy; <span id="footer-year"></span> <span id="footer-brand-name" class="font-semibold text-slate-700">Vazila Tour & Travel</span> — Sistem Kalkulator Estimasi Paket Wisata & Manajemen RAB.</p>
+      <p>&copy; <span id="footer-year"></span> <span id="footer-brand-name" class="font-semibold text-slate-700">NEW-VAZILA</span> — Kalkulator Estimasi Paket Wisata & Manajemen RAB Biro Perjalanan.</p>
     </div>
   </footer>
 
   <!-- ========================================================= -->
-  <!-- JAVASCRIPT LOGIC & DATA                                   -->
+  <!-- JAVASCRIPT LOGIC & SEED DATA                              -->
   <!-- ========================================================= -->
   <script>
-    const STORAGE_KEY = 'biro_wisata_rab_v1';
+    const STORAGE_KEY = 'new_vazila_rab_v2';
 
-    // 1. DEFAULT SEED DATA LENGKAP (7 KOTA & 20 OBJEK WISATA)
+    // 1. DEFAULT SEED DATA LENGKAP (SELARAS DENGAN SPREADSHEET RAB TERBARU)
     const DEFAULT_DATA = {
       config: {
-        brandName: 'Vazila Tour & Travel',
-        whatsapp: '6285878769621',
+        brandName: 'NEW-VAZILA',
+        whatsapp: '6281234567890',
         bufferPercent: 7.5,
-        marginPercent: 18,
-        ppnPercent: 1.1,
+        marginPercent: 20.0,
+        ppnPercent: 0.0,
         adminPin: '1234',
         focMode: 'ratio',
         focValue: 20,
         gsheetCsvUrl: ''
       },
+      originCities: [
+        'Pekalongan / Bojong',
+        'Semarang',
+        'Yogyakarta',
+        'Jakarta / Jabodetabek',
+        'Bandung',
+        'Surabaya / Malang'
+      ],
       fleets: [
         {
           id: 'hiace',
-          name: 'Toyota Hiace / Elf Pariwisata',
+          name: 'Toyota Hiace / Elf',
           ruleLabel: '< 20 Penumpang',
           seatCapacity: 14,
           rentPerDay: 1350000,
-          tollParkingPerDay: 250000,
-          crewTipsPerDay: 200000
+          crewTipsPerDay: 150000
         },
         {
           id: 'medium',
@@ -615,17 +684,15 @@
           ruleLabel: '20 – 49 Penumpang',
           seatCapacity: 33,
           rentPerDay: 2400000,
-          tollParkingPerDay: 400000,
-          crewTipsPerDay: 300000
+          crewTipsPerDay: 150000
         },
         {
           id: 'big',
-          name: 'Big Bus Pariwisata (SHD/HDD)',
+          name: 'Big Bus Pariwisata',
           ruleLabel: '≥ 50 Penumpang',
           seatCapacity: 50,
           rentPerDay: 3500000,
-          tollParkingPerDay: 600000,
-          crewTipsPerDay: 450000
+          crewTipsPerDay: 150000
         }
       ],
       operational: {
@@ -637,9 +704,52 @@
         guidePerDay: 300000,
         docPerGroup: 1500000,
         bannerPerGroup: 450000,
-        crewRoomPerNight: 450000
+        crewRoomPerNight: 550000
       },
+      // Matriks 30 Rute Tol & Parkir PP sesuai Database_Tarif_Tol
+      tollRoutes: [
+        { id: 'r1', origin: 'Pekalongan / Bojong', destination: 'Semarang', tollOneWay: 192500, parkingPP: 165000, routeNote: 'GT Pekalongan - GT Kalikangkung - Banyumanik / Bawen' },
+        { id: 'r2', origin: 'Pekalongan / Bojong', destination: 'Yogyakarta', tollOneWay: 305000, parkingPP: 240000, routeNote: 'GT Pekalongan - Bawen - Kartasura - GT Prambanan' },
+        { id: 'r3', origin: 'Pekalongan / Bojong', destination: 'Dieng & Wonosobo', tollOneWay: 78000, parkingPP: 194000, routeNote: 'GT Pekalongan - GT Weleri (lanjut arteri Sukorejo-Wonosobo)' },
+        { id: 'r4', origin: 'Pekalongan / Bojong', destination: 'Bandung', tollOneWay: 195500, parkingPP: 259000, routeNote: 'GT Pekalongan - Palimanan - Tol Cisumdawu - GT Cileunyi' },
+        { id: 'r5', origin: 'Pekalongan / Bojong', destination: 'Bogor & Puncak', tollOneWay: 300500, parkingPP: 249000, routeNote: 'GT Pekalongan - Cipali - Japek - JORR - Jagorawi (GT Ciawi)' },
+        { id: 'r6', origin: 'Pekalongan / Bojong', destination: 'Malang & Batu', tollOneWay: 648000, parkingPP: 304000, routeNote: 'GT Pekalongan - Solo - Ngawi - Mojokerto - GT Singosari' },
+        { id: 'r7', origin: 'Pekalongan / Bojong', destination: 'Bali', tollOneWay: 1751000, parkingPP: 398000, routeNote: 'GT Pekalongan - Probolinggo Timur + Feri Ketapang-Gilimanuk' },
+        { id: 'r8', origin: 'Semarang', destination: 'Yogyakarta', tollOneWay: 134500, parkingPP: 231000, routeNote: 'GT Banyumanik - Kartasura - GT Prambanan' },
+        { id: 'r9', origin: 'Semarang', destination: 'Bandung', tollOneWay: 340000, parkingPP: 270000, routeNote: 'GT Kalikangkung - Palimanan - Cisumdawu - GT Cileunyi' },
+        { id: 'r10', origin: 'Semarang', destination: 'Malang & Batu', tollOneWay: 477500, parkingPP: 295000, routeNote: 'GT Banyumanik - Solo - Ngawi - Mojokerto - GT Singosari' },
+        { id: 'r11', origin: 'Semarang', destination: 'Bali', tollOneWay: 1580500, parkingPP: 389000, routeNote: 'GT Banyumanik - Probolinggo Timur + Feri Ketapang-Gilimanuk' },
+        { id: 'r12', origin: 'Semarang', destination: 'Dieng & Wonosobo', tollOneWay: 22000, parkingPP: 206000, routeNote: 'GT Banyumanik - GT Bawen (lanjut arteri Temanggung-Wonosobo)' },
+        { id: 'r13', origin: 'Semarang', destination: 'Bogor & Puncak', tollOneWay: 445000, parkingPP: 260000, routeNote: 'GT Kalikangkung - Cipali - Japek - JORR - GT Ciawi' },
+        { id: 'r14', origin: 'Yogyakarta', destination: 'Semarang', tollOneWay: 134500, parkingPP: 181000, routeNote: 'GT Prambanan - Kartasura - GT Banyumanik / Bawen' },
+        { id: 'r15', origin: 'Yogyakarta', destination: 'Bandung', tollOneWay: 474500, parkingPP: 251000, routeNote: 'GT Prambanan - Solo - Batang - Palimanan - GT Cileunyi' },
+        { id: 'r16', origin: 'Yogyakarta', destination: 'Malang & Batu', tollOneWay: 385500, parkingPP: 279000, routeNote: 'GT Prambanan - Kartasura - Ngawi - Mojokerto - GT Singosari' },
+        { id: 'r17', origin: 'Yogyakarta', destination: 'Bali', tollOneWay: 1488500, parkingPP: 373000, routeNote: 'GT Prambanan - Probolinggo Timur + Feri Ketapang-Gilimanuk' },
+        { id: 'r18', origin: 'Yogyakarta', destination: 'Dieng & Wonosobo', tollOneWay: 0, parkingPP: 200000, routeNote: 'Arteri Magelang - Secang - Temanggung - Wonosobo (Non-Tol)' },
+        { id: 'r19', origin: 'Yogyakarta', destination: 'Bogor & Puncak', tollOneWay: 579500, parkingPP: 241000, routeNote: 'GT Prambanan - Batang - Cipali - Japek - GT Ciawi' },
+        { id: 'r20', origin: 'Jakarta / Jabodetabek', destination: 'Bandung', tollOneWay: 88500, parkingPP: 273000, routeNote: 'GT Halim / Cawang - Japek - Cipularang - GT Pasteur' },
+        { id: 'r21', origin: 'Jakarta / Jabodetabek', destination: 'Yogyakarta', tollOneWay: 560000, parkingPP: 230000, routeNote: 'GT Cikampek Utama - Cipali - Semarang - GT Prambanan' },
+        { id: 'r22', origin: 'Jakarta / Jabodetabek', destination: 'Semarang', tollOneWay: 425500, parkingPP: 199000, routeNote: 'GT Cikampek Utama - Cipali - Batang - GT Kalikangkung' },
+        { id: 'r23', origin: 'Jakarta / Jabodetabek', destination: 'Malang & Batu', tollOneWay: 903000, parkingPP: 294000, routeNote: 'GT Cikampek Utama - Trans Jawa - GT Singosari' },
+        { id: 'r24', origin: 'Jakarta / Jabodetabek', destination: 'Dieng & Wonosobo', tollOneWay: 292000, parkingPP: 216000, routeNote: 'GT Cikampek Utama - Cipali - GT Pemalang / Pekalongan' },
+        { id: 'r25', origin: 'Jakarta / Jabodetabek', destination: 'Bogor & Puncak', tollOneWay: 15000, parkingPP: 220000, routeNote: 'GT Cawang - Tol Jagorawi - GT Ciawi' },
+        { id: 'r26', origin: 'Bandung', destination: 'Yogyakarta', tollOneWay: 474500, parkingPP: 251000, routeNote: 'GT Cileunyi - Cisumdawu - Batang - Semarang - GT Prambanan' },
+        { id: 'r27', origin: 'Bandung', destination: 'Semarang', tollOneWay: 340000, parkingPP: 220000, routeNote: 'GT Cileunyi - Cisumdawu - Palimanan - GT Kalikangkung' },
+        { id: 'r28', origin: 'Bandung', destination: 'Bogor & Puncak', tollOneWay: 113000, parkingPP: 224000, routeNote: 'GT Pasteur - Cipularang - Japek - JORR - GT Ciawi' },
+        { id: 'r29', origin: 'Surabaya / Malang', destination: 'Yogyakarta', tollOneWay: 385500, parkingPP: 279000, routeNote: 'GT Singosari / Warugunung - Mojokerto - Solo - GT Prambanan' },
+        { id: 'r30', origin: 'Surabaya / Malang', destination: 'Bali', tollOneWay: 1155000, parkingPP: 390000, routeNote: 'GT Singosari / Sidoarjo - Probolinggo Timur + Feri PP' }
+      ],
       destinations: [
+        {
+          id: 'semarang',
+          city: 'Semarang',
+          hotelRatePerNight: 460000,
+          attractions: [
+            { id: 'smg-1', name: 'Lawang Sewu Semarang', ticketPrice: 20000, defaultChecked: true },
+            { id: 'smg-2', name: 'Dusun Semilir Bawen', ticketPrice: 35000, defaultChecked: true },
+            { id: 'smg-3', name: 'Saloka Theme Park Tuntang', ticketPrice: 120000, defaultChecked: false }
+          ]
+        },
         {
           id: 'yogya',
           city: 'Yogyakarta',
@@ -652,6 +762,16 @@
           ]
         },
         {
+          id: 'dieng',
+          city: 'Dieng & Wonosobo',
+          hotelRatePerNight: 425000,
+          attractions: [
+            { id: 'dng-1', name: 'Kompleks Candi Arjuna & Kawah Sikidang', ticketPrice: 30000, defaultChecked: true },
+            { id: 'dng-2', name: 'Bukit Sikunir Sunrise', ticketPrice: 15000, defaultChecked: true },
+            { id: 'dng-3', name: 'Telaga Warna', ticketPrice: 22000, defaultChecked: true }
+          ]
+        },
+        {
           id: 'bandung',
           city: 'Bandung',
           hotelRatePerNight: 525000,
@@ -660,6 +780,15 @@
             { id: 'bdg-2', name: 'Farmhouse Susu Lembang', ticketPrice: 35000, defaultChecked: true },
             { id: 'bdg-3', name: 'Kawah Putih Ciwidey', ticketPrice: 45000, defaultChecked: true },
             { id: 'bdg-4', name: 'Saung Angklung Udjo', ticketPrice: 85000, defaultChecked: false }
+          ]
+        },
+        {
+          id: 'bogor',
+          city: 'Bogor & Puncak',
+          hotelRatePerNight: 550000,
+          attractions: [
+            { id: 'bgr-1', name: 'Taman Safari Indonesia Cisarua', ticketPrice: 230000, defaultChecked: true },
+            { id: 'bgr-2', name: 'Cimory Dairyland Puncak', ticketPrice: 45000, defaultChecked: true }
           ]
         },
         {
@@ -681,33 +810,6 @@
             { id: 'bli-2', name: 'Garuda Wisnu Kencana (GWK)', ticketPrice: 125000, defaultChecked: true },
             { id: 'bli-3', name: 'Desa Adat Penglipuran', ticketPrice: 25000, defaultChecked: true }
           ]
-        },
-        {
-          id: 'dieng',
-          city: 'Dieng & Wonosobo',
-          hotelRatePerNight: 425000,
-          attractions: [
-            { id: 'dng-1', name: 'Kompleks Candi Arjuna & Kawah Sikidang', ticketPrice: 30000, defaultChecked: true },
-            { id: 'dng-2', name: 'Bukit Sikunir Sunrise', ticketPrice: 15000, defaultChecked: true },
-            { id: 'dng-3', name: 'Telaga Warna', ticketPrice: 22000, defaultChecked: true }
-          ]
-        },
-        {
-          id: 'semarang',
-          city: 'Semarang',
-          hotelRatePerNight: 460000,
-          attractions: [
-            { id: 'smg-1', name: 'Lawang Sewu Semarang', ticketPrice: 20000, defaultChecked: true },
-            { id: 'smg-2', name: 'Dusun Semilir Bawen', ticketPrice: 35000, defaultChecked: true }
-          ]
-        },
-        {
-          id: 'bogor',
-          city: 'Bogor & Puncak',
-          hotelRatePerNight: 550000,
-          attractions: [
-            { id: 'bgr-1', name: 'Taman Safari Indonesia Cisarua', ticketPrice: 230000, defaultChecked: true }
-          ]
         }
       ]
     };
@@ -716,28 +818,18 @@
     let appData = loadAppData();
     let isAdminAuthenticated = false;
     let clientState = {
-      selectedCityId: appData.destinations[0]?.id || 'yogya',
+      selectedOrigin: 'Pekalongan / Bojong',
+      selectedCityId: 'semarang',
       selectedAttractionIds: [],
       payingPax: 45,
       selectedFleetMode: 'auto',
       isStaying: false,
-      nights: 2,
+      nights: 1,
       roomCapacity: 3
     };
     let lastCalculationResult = null;
 
-    // Hitung jumlah FOC internal berdasarkan aturan di Admin
-    function computeAdminFocPax(payingPax) {
-      const mode = appData.config.focMode || 'ratio';
-      const val = Math.max(0, parseInt(appData.config.focValue, 10) || 0);
-      if (val === 0) return 0;
-      if (mode === 'fixed') {
-        return val;
-      }
-      return Math.floor(payingPax / val);
-    }
-
-    // 2. PERSISTENCE & INITIALIZATION
+    // 2. PERSISTENCE & UTILITIES
     function loadAppData() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
@@ -745,8 +837,10 @@
         const parsed = JSON.parse(raw);
         return {
           config: { ...DEFAULT_DATA.config, ...(parsed.config || {}) },
+          originCities: parsed.originCities || JSON.parse(JSON.stringify(DEFAULT_DATA.originCities)),
           fleets: parsed.fleets || JSON.parse(JSON.stringify(DEFAULT_DATA.fleets)),
           operational: { ...DEFAULT_DATA.operational, ...(parsed.operational || {}) },
+          tollRoutes: parsed.tollRoutes || JSON.parse(JSON.stringify(DEFAULT_DATA.tollRoutes)),
           destinations: parsed.destinations || JSON.parse(JSON.stringify(DEFAULT_DATA.destinations))
         };
       } catch (e) {
@@ -758,7 +852,7 @@
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
       } catch (e) {
-        showToast('Gagal menyimpan data ke penyimpanan browser.', 'error');
+        showToast('Gagal menyimpan data ke browser.', 'error');
       }
     }
 
@@ -767,12 +861,20 @@
       return 'Rp ' + val.toLocaleString('id-ID');
     }
 
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
     function showToast(message, type = 'success') {
       const container = document.getElementById('toast-container');
       const toast = document.createElement('div');
       const bgClass = type === 'error' ? 'bg-rose-600 text-white' : (type === 'info' ? 'bg-navy-900 text-white' : 'bg-emerald-600 text-white');
       toast.className = `${bgClass} px-4 py-3 rounded-xl shadow-lg text-xs sm:text-sm font-semibold flex items-center justify-between gap-3 pointer-events-auto transition-all duration-300 transform translate-y-2 opacity-0`;
-      toast.innerHTML = `<span>${message}</span>`;
+      toast.innerHTML = `<span>${escapeHtml(message)}</span>`;
       container.appendChild(toast);
       requestAnimationFrame(() => {
         toast.classList.remove('translate-y-2', 'opacity-0');
@@ -781,6 +883,53 @@
         toast.classList.add('opacity-0', 'translate-y-2');
         setTimeout(() => toast.remove(), 300);
       }, 3200);
+    }
+
+    // Hitung FOC Internal (Tersembunyi dari Klien)
+    function computeAdminFocPax(payingPax) {
+      const mode = appData.config.focMode || 'ratio';
+      const val = Math.max(0, parseInt(appData.config.focValue, 10) || 0);
+      if (val === 0) return 0;
+      if (mode === 'fixed') return val;
+      return Math.floor(payingPax / val);
+    }
+
+    // Cari Tarif Tol & Parkir PP Berdasarkan Kota Asal & Kota Tujuan
+    function lookupTollRoute(originCity, destinationCity) {
+      const normOrigin = String(originCity || '').trim().toLowerCase();
+      const normDest = String(destinationCity || '').trim().toLowerCase();
+
+      if (normOrigin === normDest) {
+        return {
+          tollOneWay: 0,
+          parkingPP: 250000,
+          totalPP: 250000,
+          routeNote: `Area Dalam Kota ${destinationCity} (Operasional Lokal)`
+        };
+      }
+
+      const found = appData.tollRoutes.find(r =>
+        String(r.origin || '').trim().toLowerCase() === normOrigin &&
+        String(r.destination || '').trim().toLowerCase() === normDest
+      );
+
+      if (found) {
+        const oneWay = Number(found.tollOneWay) || 0;
+        const parkPP = Number(found.parkingPP) || 0;
+        return {
+          tollOneWay: oneWay,
+          parkingPP: parkPP,
+          totalPP: oneWay * 2 + parkPP,
+          routeNote: found.routeNote || `${originCity} - ${destinationCity}`
+        };
+      }
+
+      return {
+        tollOneWay: 150000,
+        parkingPP: 200000,
+        totalPP: 500000,
+        routeNote: `Estimasi Rute Lintas Kota ${originCity} - ${destinationCity}`
+      };
     }
 
     // 3. ROUTING HALAMAN KLIEN VS RUTE RAHASIA /adminvazila
@@ -833,21 +982,40 @@
         text.textContent = 'Terhubung Google Sheets';
       } else {
         dot.className = 'w-2 h-2 rounded-full bg-emerald-400';
-        text.textContent = 'Tarif Aktif Siap Pakai';
+        text.textContent = 'Simulasi Estimasi Paket Wisata';
       }
     }
 
-    function populateCityDropdown() {
-      const select = document.getElementById('client-city-select');
-      const currentVal = clientState.selectedCityId;
-      select.innerHTML = appData.destinations.map(dest => 
-        `<option value="${dest.id}" ${dest.id === currentVal ? 'selected' : ''}>${dest.city}</option>`
+    function populateRouteDropdowns() {
+      const originSelect = document.getElementById('client-origin-select');
+      const allOrigins = Array.from(new Set([
+        ...appData.originCities,
+        ...appData.tollRoutes.map(r => r.origin)
+      ]));
+
+      if (!allOrigins.includes(clientState.selectedOrigin) && allOrigins.length > 0) {
+        clientState.selectedOrigin = allOrigins[0];
+      }
+
+      originSelect.innerHTML = allOrigins.map(city =>
+        `<option value="${escapeHtml(city)}" ${city === clientState.selectedOrigin ? 'selected' : ''}>${escapeHtml(city)}</option>`
+      ).join('');
+
+      const destSelect = document.getElementById('client-city-select');
+      destSelect.innerHTML = appData.destinations.map(dest =>
+        `<option value="${escapeHtml(dest.id)}" ${dest.id === clientState.selectedCityId ? 'selected' : ''}>${escapeHtml(dest.city)}</option>`
       ).join('');
 
       if (!appData.destinations.some(d => d.id === clientState.selectedCityId) && appData.destinations.length > 0) {
         clientState.selectedCityId = appData.destinations[0].id;
       }
+
       renderAttractionsForCity(true);
+    }
+
+    function handleRouteChange() {
+      clientState.selectedOrigin = document.getElementById('client-origin-select').value;
+      recalculateAll();
     }
 
     function handleCityChange() {
@@ -874,9 +1042,9 @@
         const checked = clientState.selectedAttractionIds.includes(attr.id);
         return `
           <label class="cursor-pointer rounded-xl border p-3 flex items-start gap-2.5 transition-all ${checked ? 'border-teal-600 bg-teal-50/60' : 'border-slate-200 bg-white hover:border-slate-300'}">
-            <input type="checkbox" value="${attr.id}" ${checked ? 'checked' : ''} onchange="toggleAttraction('${attr.id}')" class="mt-0.5 rounded text-teal-600 focus:ring-teal-500 w-4 h-4 accent-teal-600" />
+            <input type="checkbox" value="${escapeHtml(attr.id)}" ${checked ? 'checked' : ''} onchange="toggleAttraction('${escapeHtml(attr.id)}')" class="mt-0.5 rounded text-teal-600 focus:ring-teal-500 w-4 h-4 accent-teal-600" />
             <div class="flex-1 min-w-0">
-              <div class="text-xs sm:text-sm font-semibold text-slate-800 leading-snug">${attr.name}</div>
+              <div class="text-xs sm:text-sm font-semibold text-slate-800 leading-snug">${escapeHtml(attr.name)}</div>
               <div class="text-[11px] font-medium text-teal-700 mt-0.5">Tiket: ${formatRupiah(attr.ticketPrice)}/pax</div>
             </div>
           </label>
@@ -922,7 +1090,8 @@
       const container = document.getElementById('client-fleet-options');
       if (!container) return;
 
-      const recUnits = Math.ceil(totalPassengers / Math.max(1, Number(recommendedFleet.seatCapacity) || 14));
+      const recCap = Math.max(1, Number(recommendedFleet.seatCapacity) || 14);
+      const recUnits = Math.ceil(totalPassengers / recCap);
       const isAuto = clientState.selectedFleetMode === 'auto';
 
       const autoCard = `
@@ -937,7 +1106,7 @@
               <span class="font-bold text-xs sm:text-sm text-slate-900">Rekomendasi Otomatis</span>
               <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 shrink-0">Efisien</span>
             </div>
-            <div class="text-[11px] text-slate-600 mt-0.5 truncate">Saran: ${recUnits}x ${recommendedFleet.name}</div>
+            <div class="text-[11px] text-slate-600 mt-0.5 truncate">Saran: ${recUnits}x ${escapeHtml(recommendedFleet.name)}</div>
           </div>
         </button>
       `;
@@ -947,14 +1116,14 @@
         const cap = Math.max(1, Number(f.seatCapacity) || 14);
         const unitsNeeded = Math.ceil(totalPassengers / cap);
         return `
-          <button type="button" onclick="setFleetMode('${f.id}')" class="p-3.5 rounded-xl border-2 text-left transition-all flex items-start gap-3 ${active ? 'border-teal-600 bg-teal-50/70 shadow-xs' : 'border-slate-200 bg-white hover:border-slate-300'}">
+          <button type="button" onclick="setFleetMode('${escapeHtml(f.id)}')" class="p-3.5 rounded-xl border-2 text-left transition-all flex items-start gap-3 ${active ? 'border-teal-600 bg-teal-50/70 shadow-xs' : 'border-slate-200 bg-white hover:border-slate-300'}">
             <div class="w-8 h-8 rounded-lg ${active ? 'bg-teal-600 text-white' : 'bg-slate-100 text-slate-600'} flex items-center justify-center shrink-0 mt-0.5">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
               </svg>
             </div>
             <div class="min-w-0 flex-1">
-              <div class="font-bold text-xs sm:text-sm text-slate-900 truncate">${f.name}</div>
+              <div class="font-bold text-xs sm:text-sm text-slate-900 truncate">${escapeHtml(f.name)}</div>
               <div class="text-[11px] text-slate-600 mt-0.5">${cap} Seat/unit • Kebutuhan: <strong class="text-teal-800">${unitsNeeded} Unit</strong></div>
             </div>
           </button>
@@ -987,26 +1156,27 @@
       recalculateAll();
     }
 
-    // 5. MESIN PERHITUNGAN UTAMA (SMART FLEET + RAB ENGINE)
+    // 5. MESIN PERHITUNGAN UTAMA (RUTE TOL + ARMADA + RAB ENGINE)
     function recalculateAll() {
       const payingPax = Math.max(1, parseInt(document.getElementById('client-pax-input').value, 10) || 45);
       const focPax = computeAdminFocPax(payingPax);
       const totalPassengers = payingPax + focPax;
 
       clientState.payingPax = payingPax;
-      clientState.nights = parseInt(document.getElementById('client-nights-input').value, 10) || 2;
+      clientState.nights = parseInt(document.getElementById('client-nights-input').value, 10) || 1;
       clientState.roomCapacity = parseInt(document.getElementById('client-room-type').value, 10) || 3;
 
       const dest = appData.destinations.find(d => d.id === clientState.selectedCityId) || appData.destinations[0];
+      const tollInfo = lookupTollRoute(clientState.selectedOrigin, dest.city);
       const selectedAttractions = dest.attractions.filter(a => clientState.selectedAttractionIds.includes(a.id));
       const totalTicketPerPax = selectedAttractions.reduce((sum, a) => sum + Number(a.ticketPrice || 0), 0);
 
       // Rekomendasi Armada Otomatis berdasarkan Total Penumpang
-      let recommendedFleet = appData.fleets.find(f => f.id === 'big');
+      let recommendedFleet = appData.fleets.find(f => f.id === 'big') || appData.fleets[appData.fleets.length - 1];
       if (totalPassengers < 20) {
-        recommendedFleet = appData.fleets.find(f => f.id === 'hiace');
+        recommendedFleet = appData.fleets.find(f => f.id === 'hiace') || appData.fleets[0];
       } else if (totalPassengers < 50) {
-        recommendedFleet = appData.fleets.find(f => f.id === 'medium');
+        recommendedFleet = appData.fleets.find(f => f.id === 'medium') || appData.fleets[1] || appData.fleets[0];
       }
 
       // Gunakan pilihan manual klien jika dipilih, atau fallback ke rekomendasi otomatis
@@ -1026,10 +1196,10 @@
       const participantRooms = clientState.isStaying ? Math.ceil(payingPax / clientState.roomCapacity) : 0;
       const crewRooms = clientState.isStaying ? fleetUnits : 0;
 
-      // Biaya Tetap (Fixed Cost)
+      // Biaya Tetap (Fixed Cost) - Menggunakan Tol & Parkir PP Rute Asal -> Tujuan
       const op = appData.operational;
       const sewaArmada = fleetUnits * Number(fleetType.rentPerDay) * totalDays;
-      const tolParkir = fleetUnits * Number(fleetType.tollParkingPerDay) * totalDays;
+      const tolParkir = fleetUnits * Number(tollInfo.totalPP);
       const tipsKru = fleetUnits * Number(fleetType.crewTipsPerDay) * totalDays;
       const feeTL = fleetUnits * Number(op.tlPerDay) * totalDays;
       const feeGuide = fleetUnits * Number(op.guidePerDay) * (clientState.isStaying ? clientState.nights : 1);
@@ -1069,7 +1239,6 @@
       const netProfit = totalGroupSelling - ppnNominal - hppBuffer;
       const actualMarginPercent = totalGroupSelling > 0 ? (netProfit / totalGroupSelling) * 100 : 0;
 
-      // BEP (Jumlah Peserta Minimal untuk menutup Biaya Tetap proyeksi)
       const varCostPerPayingPax = payingPax > 0 ? ((biayaVariabel * (1 + bufferRate)) / payingPax) : 0;
       const netRevenuePerPaxBeforePPN = finalPricePerPax / (1 + ppnRate);
       const contributionMargin = netRevenuePerPaxBeforePPN - varCostPerPayingPax;
@@ -1077,7 +1246,10 @@
       const bepPax = contributionMargin > 0 ? Math.ceil(fixedCostProjected / contributionMargin) : payingPax;
 
       lastCalculationResult = {
+        origin: clientState.selectedOrigin,
         dest,
+        tollInfo,
+        tolParkir,
         selectedAttractions,
         payingPax,
         focPax,
@@ -1106,6 +1278,12 @@
     }
 
     function updateClientUI(res) {
+      // Info rute tol pada Langkah 1
+      const routeSummaryEl = document.getElementById('client-route-summary');
+      if (routeSummaryEl) {
+        routeSummaryEl.textContent = `Rute: ${res.origin} ↔ ${res.dest.city} • ${res.tollInfo.routeNote}`;
+      }
+
       document.getElementById('client-price-per-pax').textContent = formatRupiah(res.finalPricePerPax);
       document.getElementById('summary-paying-pax').textContent = res.payingPax;
       document.getElementById('client-total-group-price').textContent = formatRupiah(res.totalGroupSelling);
@@ -1120,7 +1298,7 @@
         roomCalcInfo.textContent = `${res.participantRooms} Kamar (Tarif Hotel Kota: ${formatRupiah(res.dest.hotelRatePerNight)}/mlm)`;
       }
 
-      // Update Kartu Armada (Pilihan Klien atau Rekomendasi Otomatis)
+      // Kartu Armada (Pilihan Klien vs Rekomendasi Otomatis)
       renderFleetSelectorCards(res.totalPassengers, res.recommendedFleet);
       const selectionBadge = document.getElementById('fleet-selection-badge');
       if (selectionBadge) {
@@ -1131,20 +1309,20 @@
       document.getElementById('fleet-selected-title').textContent =
         `${res.fleetUnits} Unit ${res.fleetType.name} (${res.fleetType.seatCapacity} Seat)`;
       document.getElementById('fleet-capacity-detail').textContent =
-        `Mengakomodasi rombongan ${res.payingPax} peserta dengan nyaman (total kapasitas ${res.totalSeatsAvailable} kursi tersedia).`;
+        `Mengakomodasi ${res.payingPax} peserta dengan nyaman dalam kapasitas ${res.totalSeatsAvailable} kursi tersedia.`;
       const occPct = Math.min(100, Math.round((res.totalPassengers / res.totalSeatsAvailable) * 100));
       document.getElementById('fleet-occupancy-bar').style.width = `${occPct}%`;
 
-      // Update Daftar Fasilitas Include
+      // Daftar Fasilitas Include
       const attrNames = res.selectedAttractions.length > 0
-        ? res.selectedAttractions.map(a => a.name).join(', ')
+        ? res.selectedAttractions.map(a => escapeHtml(a.name)).join(', ')
         : 'Belum ada objek wisata dipilih';
 
       const includes = [
-        `<strong>Transportasi:</strong> ${res.fleetUnits}x ${res.fleetType.name} (AC, BBM, Driver & Kru)`,
-        `<strong>Biaya Perjalanan:</strong> Tol, Parkir Wisata & Tips Kru`,
+        `<strong>Transportasi:</strong> ${res.fleetUnits}x ${escapeHtml(res.fleetType.name)} (AC, BBM, Driver & Kru)`,
+        `<strong>Tol & Parkir PP:</strong> Rute ${escapeHtml(res.origin)} &leftrightarrow; ${escapeHtml(res.dest.city)} & Tips Kru`,
         ...(clientState.isStaying
-          ? [`<strong>Akomodasi Hotel:</strong> ${res.participantRooms} Kamar (${clientState.nights} Malam) di ${res.dest.city}`]
+          ? [`<strong>Akomodasi Hotel:</strong> ${res.participantRooms} Kamar (${clientState.nights} Malam) di ${escapeHtml(res.dest.city)}`]
           : []),
         `<strong>Konsumsi:</strong> Makan ${res.mealFreq}x di Resto Lokal + 1x Snack Box Keberangkatan`,
         `<strong>Tiket Masuk Wisata:</strong> ${attrNames}`,
@@ -1173,12 +1351,13 @@
         : '- (Belum dipilih)';
 
       const message = `Halo Admin *${appData.config.brandName}*,\nSaya ingin menanyakan ketersediaan jadwal & penawaran resmi paket wisata dengan rincian simulasi berikut:\n\n` +
-        `📍 *Tujuan:* ${res.dest.city}\n` +
+        `🚩 *Kota Asal:* ${res.origin}\n` +
+        `📍 *Kota Tujuan:* ${res.dest.city}\n` +
         `👥 *Jumlah Peserta:* ${res.payingPax} Orang\n` +
-        `🏨 *Durasi & Menginap:* ${stayText}\n` +
         `🚌 *Pilihan Armada:* ${res.fleetUnits} Unit ${res.fleetType.name}\n` +
+        `🏨 *Durasi & Menginap:* ${stayText}\n` +
         `🎟️ *Objek Wisata:*\n${wisataList}\n\n` +
-        `💰 *Estimasi Harga:* ${formatRupiah(res.finalPricePerPax)} / orang\n` +
+        `💰 *Estimasi Biaya:* ${formatRupiah(res.finalPricePerPax)} / orang\n` +
         `💵 *Total Estimasi Rombongan:* ${formatRupiah(res.totalGroupSelling)}\n\n` +
         `Mohon info detail itinerary dan ketersediaan tanggalnya. Terima kasih!`;
 
@@ -1186,7 +1365,22 @@
       window.open(url, '_blank', 'noopener,noreferrer');
     }
 
-    // 6. LOGIKA HALAMAN ADMIN & ANALISIS PROFIT
+    // 6. LOGIKA HALAMAN ADMIN & SUB-TAB
+    function switchAdminSubTab(tabKey) {
+      const keys = ['params', 'tolls', 'fleets', 'destinations', 'sync'];
+      keys.forEach(k => {
+        const panel = document.getElementById(`admin-subtab-${k}`);
+        const btn = document.getElementById(`subtab-btn-${k}`);
+        if (k === tabKey) {
+          panel.classList.remove('hidden');
+          btn.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-navy-900 text-white transition';
+        } else {
+          panel.classList.add('hidden');
+          btn.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 transition';
+        }
+      });
+    }
+
     function renderAdminGateOrDashboard() {
       const gate = document.getElementById('admin-login-gate');
       const dash = document.getElementById('admin-dashboard');
@@ -1225,19 +1419,15 @@
       const stayLabel = clientState.isStaying ? `Menginap ${clientState.nights} Malam` : 'Tidak Menginap';
       const modeLabel = clientState.selectedFleetMode === 'auto' ? 'Auto' : 'Pilihan Klien';
       document.getElementById('admin-active-sim-label').textContent =
-        `${res.dest.city} • ${res.payingPax} Peserta (+${res.focPax} FOC Internal) • ${res.fleetUnits}x ${res.fleetType.name} (${modeLabel}) • ${stayLabel}`;
+        `${res.origin} → ${res.dest.city} • ${res.payingPax} Peserta (+${res.focPax} FOC Internal) • ${res.fleetUnits}x ${res.fleetType.name} (${modeLabel}) • ${stayLabel}`;
 
       document.getElementById('admin-metric-pax-foc').textContent = `${res.payingPax} + ${res.focPax} FOC`;
       document.getElementById('admin-metric-seat-usage').textContent =
         `Total ${res.totalPassengers} / ${res.totalSeatsAvailable} kursi (${res.fleetUnits} unit)`;
 
-      document.getElementById('admin-metric-base-hpp').textContent = formatRupiah(res.totalHPP);
-      document.getElementById('admin-metric-fixed-var').textContent =
-        `Tetap: ${formatRupiah(res.biayaTetap)} | Var: ${formatRupiah(res.biayaVariabel)}`;
-
       document.getElementById('admin-metric-proj-hpp').textContent = formatRupiah(res.hppBuffer);
-      document.getElementById('admin-metric-buffer-val').textContent =
-        `Cadangan Kenaikan (${appData.config.bufferPercent}%): ${formatRupiah(res.bufferAmount)}`;
+      document.getElementById('admin-metric-base-hpp-sub').textContent =
+        `HPP Dasar: ${formatRupiah(res.totalHPP)} • Tol & Parkir PP: ${formatRupiah(res.tolParkir)}`;
 
       document.getElementById('admin-metric-net-profit').textContent = formatRupiah(res.netProfit);
       document.getElementById('admin-metric-actual-margin').textContent =
@@ -1247,7 +1437,7 @@
     }
 
     function populateAdminForms() {
-      // Parameter Bisnis
+      // 1. Parameter Bisnis
       document.getElementById('cfg-brandName').value = appData.config.brandName;
       document.getElementById('cfg-whatsapp').value = appData.config.whatsapp;
       document.getElementById('cfg-bufferPercent').value = appData.config.bufferPercent;
@@ -1259,7 +1449,10 @@
       updateFocInputLabel();
       document.getElementById('admin-gsheet-url').value = appData.config.gsheetCsvUrl || '';
 
-      // Operasional
+      // 2. Matriks Tarif Tol
+      renderAdminTollTable();
+
+      // 3. Armada & Operasional
       const op = appData.operational;
       document.getElementById('op-mealPerPax').value = op.mealPerPax;
       document.getElementById('op-snackPerPax').value = op.snackPerPax;
@@ -1271,12 +1464,11 @@
       document.getElementById('op-bannerPerGroup').value = op.bannerPerGroup;
       document.getElementById('op-crewRoomPerNight').value = op.crewRoomPerNight;
 
-      // Tabel Armada
       const fleetBody = document.getElementById('admin-fleet-table-body');
       fleetBody.innerHTML = appData.fleets.map((f, idx) => `
         <tr class="hover:bg-slate-50">
-          <td class="p-3 font-semibold text-slate-800">${f.name}</td>
-          <td class="p-3 text-xs text-slate-500 font-medium">${f.ruleLabel}</td>
+          <td class="p-3 font-semibold text-slate-800">${escapeHtml(f.name)}</td>
+          <td class="p-3 text-xs text-slate-500 font-medium">${escapeHtml(f.ruleLabel)}</td>
           <td class="p-3">
             <input type="number" data-fleet-idx="${idx}" data-field="seatCapacity" value="${f.seatCapacity}" class="w-20 rounded-lg border border-slate-300 px-2.5 py-1.5 text-sm font-semibold" />
           </td>
@@ -1284,16 +1476,81 @@
             <input type="number" step="50000" data-fleet-idx="${idx}" data-field="rentPerDay" value="${f.rentPerDay}" class="w-36 rounded-lg border border-slate-300 px-2.5 py-1.5 text-sm font-semibold" />
           </td>
           <td class="p-3">
-            <input type="number" step="25000" data-fleet-idx="${idx}" data-field="tollParkingPerDay" value="${f.tollParkingPerDay}" class="w-32 rounded-lg border border-slate-300 px-2.5 py-1.5 text-sm font-semibold" />
-          </td>
-          <td class="p-3">
             <input type="number" step="25000" data-fleet-idx="${idx}" data-field="crewTipsPerDay" value="${f.crewTipsPerDay}" class="w-32 rounded-lg border border-slate-300 px-2.5 py-1.5 text-sm font-semibold" />
           </td>
         </tr>
       `).join('');
 
-      // Editor Destinasi, Hotel & Objek Wisata
+      // 4. Destinasi & Hotel
       renderAdminDestinationsEditor();
+    }
+
+    function renderAdminTollTable() {
+      const tbody = document.getElementById('admin-toll-table-body');
+      tbody.innerHTML = appData.tollRoutes.map((r, idx) => {
+        const oneWay = Number(r.tollOneWay) || 0;
+        const parkPP = Number(r.parkingPP) || 0;
+        const tollPP = oneWay * 2;
+        const totalPP = tollPP + parkPP;
+        return `
+          <tr class="hover:bg-slate-50">
+            <td class="p-2">
+              <input type="text" value="${escapeHtml(r.origin)}" onchange="updateTollField(${idx}, 'origin', this.value)" class="w-36 rounded-md border border-slate-300 px-2 py-1 text-xs font-semibold text-slate-800" />
+            </td>
+            <td class="p-2">
+              <input type="text" value="${escapeHtml(r.destination)}" onchange="updateTollField(${idx}, 'destination', this.value)" class="w-36 rounded-md border border-slate-300 px-2 py-1 text-xs font-semibold text-slate-800" />
+            </td>
+            <td class="p-2">
+              <input type="number" step="500" value="${oneWay}" oninput="updateTollField(${idx}, 'tollOneWay', this.value)" class="w-28 rounded-md border border-slate-300 px-2 py-1 text-xs font-semibold" />
+            </td>
+            <td class="p-2 text-xs text-slate-600 font-medium whitespace-nowrap" id="toll-pp-cell-${idx}">${formatRupiah(tollPP)}</td>
+            <td class="p-2">
+              <input type="number" step="5000" value="${parkPP}" oninput="updateTollField(${idx}, 'parkingPP', this.value)" class="w-28 rounded-md border border-slate-300 px-2 py-1 text-xs font-semibold" />
+            </td>
+            <td class="p-2 text-xs font-bold text-teal-800 whitespace-nowrap" id="toll-total-cell-${idx}">${formatRupiah(totalPP)}</td>
+            <td class="p-2">
+              <input type="text" value="${escapeHtml(r.routeNote)}" onchange="updateTollField(${idx}, 'routeNote', this.value)" class="w-56 rounded-md border border-slate-300 px-2 py-1 text-xs text-slate-600" />
+            </td>
+            <td class="p-2 text-center">
+              <button type="button" onclick="removeTollRoute(${idx})" class="p-1 text-slate-400 hover:text-rose-600 rounded" title="Hapus rute">
+                <svg class="w-4 h-4 mx-auto" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function updateTollField(idx, field, val) {
+      if (field === 'tollOneWay' || field === 'parkingPP') {
+        appData.tollRoutes[idx][field] = Math.max(0, Number(val) || 0);
+        const oneWay = appData.tollRoutes[idx].tollOneWay;
+        const parkPP = appData.tollRoutes[idx].parkingPP;
+        const ppCell = document.getElementById(`toll-pp-cell-${idx}`);
+        const totCell = document.getElementById(`toll-total-cell-${idx}`);
+        if (ppCell) ppCell.textContent = formatRupiah(oneWay * 2);
+        if (totCell) totCell.textContent = formatRupiah(oneWay * 2 + parkPP);
+      } else {
+        appData.tollRoutes[idx][field] = val.trim();
+      }
+    }
+
+    function addTollRoute() {
+      appData.tollRoutes.unshift({
+        id: 'r-' + Date.now(),
+        origin: 'Pekalongan / Bojong',
+        destination: 'Tujuan Baru',
+        tollOneWay: 150000,
+        parkingPP: 200000,
+        routeNote: 'Gerbang Tol Masuk - Gerbang Tol Keluar'
+      });
+      renderAdminTollTable();
+      showToast('Baris rute tol baru ditambahkan di bagian atas tabel.', 'info');
+    }
+
+    function removeTollRoute(idx) {
+      appData.tollRoutes.splice(idx, 1);
+      renderAdminTollTable();
     }
 
     function renderAdminDestinationsEditor() {
@@ -1302,7 +1559,7 @@
         <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4 space-y-3">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-2 border-b border-slate-200">
             <div class="flex items-center gap-2 flex-1">
-              <input type="text" value="${dest.city}" onchange="updateDestCityName(${dIdx}, this.value)" class="font-display font-bold text-base text-navy-900 bg-white border border-slate-300 rounded-lg px-3 py-1.5 w-full sm:w-56" />
+              <input type="text" value="${escapeHtml(dest.city)}" onchange="updateDestCityName(${dIdx}, this.value)" class="font-display font-bold text-base text-navy-900 bg-white border border-slate-300 rounded-lg px-3 py-1.5 w-full sm:w-56" />
               ${appData.destinations.length > 1 ? `
                 <button type="button" onclick="removeDestinationCity(${dIdx})" class="p-1.5 text-rose-600 hover:bg-rose-50 rounded-lg text-xs font-semibold" title="Hapus kota ini">
                   Hapus Kota
@@ -1322,7 +1579,7 @@
             </div>
             ${dest.attractions.map((attr, aIdx) => `
               <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 bg-white p-2.5 rounded-lg border border-slate-200">
-                <input type="text" value="${attr.name}" onchange="updateAttractionField(${dIdx}, ${aIdx}, 'name', this.value)" class="flex-1 text-xs sm:text-sm font-medium text-slate-800 border border-slate-200 rounded-md px-2.5 py-1.5" placeholder="Nama objek wisata" />
+                <input type="text" value="${escapeHtml(attr.name)}" onchange="updateAttractionField(${dIdx}, ${aIdx}, 'name', this.value)" class="flex-1 text-xs sm:text-sm font-medium text-slate-800 border border-slate-200 rounded-md px-2.5 py-1.5" placeholder="Nama objek wisata" />
                 <div class="flex items-center gap-2">
                   <span class="text-xs text-slate-400">Rp</span>
                   <input type="number" step="5000" value="${attr.ticketPrice}" onchange="updateAttractionField(${dIdx}, ${aIdx}, 'ticketPrice', this.value)" class="w-28 text-xs sm:text-sm font-semibold text-slate-900 border border-slate-200 rounded-md px-2.5 py-1.5" />
@@ -1399,8 +1656,7 @@
     }
 
     function saveAdminChanges() {
-      // Baca Parameter Bisnis
-      appData.config.brandName = document.getElementById('cfg-brandName').value.trim() || 'Vazila Tour & Travel';
+      appData.config.brandName = document.getElementById('cfg-brandName').value.trim() || 'NEW-VAZILA';
       appData.config.whatsapp = document.getElementById('cfg-whatsapp').value.trim() || '6281234567890';
       appData.config.bufferPercent = parseFloat(document.getElementById('cfg-bufferPercent').value) || 0;
       appData.config.marginPercent = parseFloat(document.getElementById('cfg-marginPercent').value) || 0;
@@ -1411,7 +1667,6 @@
       appData.config.focValue = Math.max(0, parseInt(document.getElementById('cfg-focValue').value, 10) || 0);
       appData.config.gsheetCsvUrl = document.getElementById('admin-gsheet-url').value.trim();
 
-      // Baca Operasional
       const op = appData.operational;
       op.mealPerPax = Number(document.getElementById('op-mealPerPax').value) || 0;
       op.snackPerPax = Number(document.getElementById('op-snackPerPax').value) || 0;
@@ -1423,7 +1678,6 @@
       op.bannerPerGroup = Number(document.getElementById('op-bannerPerGroup').value) || 0;
       op.crewRoomPerNight = Number(document.getElementById('op-crewRoomPerNight').value) || 0;
 
-      // Baca Tabel Armada
       document.querySelectorAll('#admin-fleet-table-body input').forEach(inp => {
         const idx = Number(inp.dataset.fleetIdx);
         const field = inp.dataset.field;
@@ -1432,16 +1686,16 @@
 
       persistAppData();
       renderBrandHeaders();
-      populateCityDropdown();
+      populateRouteDropdowns();
       recalculateAll();
-      showToast('Semua perubahan tarif & konfigurasi berhasil disimpan!', 'success');
+      showToast('Semua perubahan harga, rute tol & konfigurasi berhasil disimpan!', 'success');
     }
 
     function resetToDefaultData() {
       appData = JSON.parse(JSON.stringify(DEFAULT_DATA));
       persistAppData();
       renderBrandHeaders();
-      populateCityDropdown();
+      populateRouteDropdowns();
       populateAdminForms();
       recalculateAll();
       showToast('Data berhasil dikembalikan ke pengaturan awal.', 'info');
@@ -1469,6 +1723,11 @@
         ['operational', 'crewRoomPerNight', 'Kamar Kru per Malam', appData.operational.crewRoomPerNight, 'Jika menginap']
       ];
 
+      appData.tollRoutes.forEach(r => {
+        rows.push(['toll_oneway', r.id, `${r.origin} -> ${r.destination} (Tol 1x)`, r.tollOneWay, r.routeNote]);
+        rows.push(['toll_parking', r.id, `${r.origin} -> ${r.destination} (Parkir PP)`, r.parkingPP, r.routeNote]);
+      });
+
       appData.destinations.forEach(d => {
         rows.push(['hotel', d.id, `Tarif Hotel ${d.city} per Malam`, d.hotelRatePerNight, d.city]);
         d.attractions.forEach(a => {
@@ -1480,7 +1739,7 @@
       const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
       const link = document.createElement('a');
       link.href = URL.createObjectURL(blob);
-      link.download = 'Template_Master_Harga_Biro_Wisata.csv';
+      link.download = 'Template_Master_Harga_NEW_VAZILA.csv';
       link.click();
       showToast('Template CSV berhasil diunduh. Silakan unggah ke Google Sheets.', 'success');
     }
@@ -1536,6 +1795,12 @@
           } else if (kategori === 'operational' && kode in appData.operational) {
             appData.operational[kode] = numVal;
             updatedCount++;
+          } else if (kategori === 'toll_oneway') {
+            const tr = appData.tollRoutes.find(r => r.id === kode);
+            if (tr) { tr.tollOneWay = numVal; updatedCount++; }
+          } else if (kategori === 'toll_parking') {
+            const tr = appData.tollRoutes.find(r => r.id === kode);
+            if (tr) { tr.parkingPP = numVal; updatedCount++; }
           } else if (kategori === 'hotel') {
             const dst = appData.destinations.find(d => d.id === kode);
             if (dst) { dst.hotelRatePerNight = numVal; updatedCount++; }
@@ -1554,7 +1819,7 @@
         appData.config.gsheetCsvUrl = urlInput;
         persistAppData();
         renderBrandHeaders();
-        populateCityDropdown();
+        populateRouteDropdowns();
         populateAdminForms();
         recalculateAll();
         showToast(`Sinkronisasi sukses! ${updatedCount} item harga diperbarui dari Google Sheets.`, 'success');
@@ -1566,7 +1831,7 @@
     // Boot Aplikasi Saat Halaman Dimuat
     window.addEventListener('DOMContentLoaded', () => {
       renderBrandHeaders();
-      populateCityDropdown();
+      populateRouteDropdowns();
       setStayOption(false);
       applyRouteView();
       if (appData.config.gsheetCsvUrl) {
