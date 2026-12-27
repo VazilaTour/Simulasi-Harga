@@ -144,7 +144,7 @@
                   <h3 class="font-display font-bold text-lg text-slate-900">Pilihan Objek Wisata</h3>
                   <span id="selected-attractions-count" class="text-xs font-medium text-teal-700 bg-teal-50 px-2.5 py-0.5 rounded-full shrink-0">0 dipilih</span>
                 </div>
-                <p class="text-xs text-slate-500">Centang destinasi wisata di kota tujuan yang ingin dikunjungi</p>
+                <p class="text-xs text-slate-500">Centang destinasi wisata yang ingin dikunjungi (tiket masuk sudah termasuk dalam estimasi)</p>
               </div>
             </div>
 
@@ -652,7 +652,7 @@
     const DEFAULT_DATA = {
       config: {
         brandName: 'NEW-VAZILA',
-        whatsapp: '6285878769621',
+        whatsapp: '6281234567890',
         bufferPercent: 7.5,
         marginPercent: 20.0,
         ppnPercent: 0.0,
@@ -745,9 +745,13 @@
           city: 'Semarang',
           hotelRatePerNight: 460000,
           attractions: [
-            { id: 'smg-1', name: 'Lawang Sewu Semarang', ticketPrice: 20000, defaultChecked: true },
-            { id: 'smg-2', name: 'Dusun Semilir Bawen', ticketPrice: 35000, defaultChecked: true },
-            { id: 'smg-3', name: 'Saloka Theme Park Tuntang', ticketPrice: 120000, defaultChecked: false }
+            { id: 'smg-1', name: 'Dusun Semilir Bawen', category: 'Rekreasi & Wahana', duration: '3 Jam', ticketPrice: 40000, defaultChecked: true },
+            { id: 'smg-2', name: 'Dairyland On The Valley', category: 'Edukasi & Keluarga', duration: '2 Jam', ticketPrice: 35000, defaultChecked: true },
+            { id: 'smg-3', name: 'Taman Bunga Celosia Bandungan', category: 'Taman & Foto', duration: '2.5 Jam', ticketPrice: 30000, defaultChecked: false },
+            { id: 'smg-4', name: 'Sam Poo Kong', category: 'Budaya & Sejarah', duration: '2 Jam', ticketPrice: 35000, defaultChecked: false },
+            { id: 'smg-5', name: 'Lawang Sewu Semarang', category: 'Sejarah & Heritage', duration: '1.5 Jam', ticketPrice: 20000, defaultChecked: false },
+            { id: 'smg-6', name: 'Grand Maerakaca Taman Mini Jateng', category: 'Edukasi & Mangrove', duration: '2 Jam', ticketPrice: 20000, defaultChecked: false },
+            { id: 'smg-7', name: 'Kampoeng Semarang Pusat Oleh-Oleh', category: 'Belanja & Kuliner', duration: '1.5 Jam', ticketPrice: 0, defaultChecked: true }
           ]
         },
         {
@@ -755,10 +759,10 @@
           city: 'Yogyakarta',
           hotelRatePerNight: 500000,
           attractions: [
-            { id: 'yog-1', name: 'Candi Prambanan', ticketPrice: 50000, defaultChecked: true },
-            { id: 'yog-2', name: 'Taman Pintar Yogyakarta', ticketPrice: 24000, defaultChecked: true },
-            { id: 'yog-3', name: 'HeHa Sky View', ticketPrice: 25000, defaultChecked: true },
-            { id: 'yog-4', name: 'Lava Tour Jeep Merapi', ticketPrice: 100000, defaultChecked: false }
+            { id: 'yog-1', name: 'Candi Prambanan', category: 'Budaya & Sejarah', duration: '2.5 Jam', ticketPrice: 50000, defaultChecked: true },
+            { id: 'yog-2', name: 'Taman Pintar Yogyakarta', category: 'Edukasi & Sains', duration: '2 Jam', ticketPrice: 24000, defaultChecked: true },
+            { id: 'yog-3', name: 'HeHa Sky View Gunungkidul', category: 'Alam & Kuliner', duration: '2 Jam', ticketPrice: 30000, defaultChecked: true },
+            { id: 'yog-4', name: 'Lava Tour Jeep Merapi', category: 'Petualangan & Alam', duration: '2.5 Jam', ticketPrice: 115000, defaultChecked: false }
           ]
         },
         {
@@ -766,9 +770,9 @@
           city: 'Dieng & Wonosobo',
           hotelRatePerNight: 425000,
           attractions: [
-            { id: 'dng-1', name: 'Kompleks Candi Arjuna & Kawah Sikidang', ticketPrice: 30000, defaultChecked: true },
-            { id: 'dng-2', name: 'Bukit Sikunir Sunrise', ticketPrice: 15000, defaultChecked: true },
-            { id: 'dng-3', name: 'Telaga Warna', ticketPrice: 22000, defaultChecked: true }
+            { id: 'dng-1', name: 'Kompleks Candi Arjuna & Kawah Sikidang', category: 'Budaya & Alam', duration: '2.5 Jam', ticketPrice: 30000, defaultChecked: true },
+            { id: 'dng-2', name: 'Bukit Sikunir Sembungan', category: 'Alam & Sunrise', duration: '2.5 Jam', ticketPrice: 15000, defaultChecked: true },
+            { id: 'dng-3', name: 'Telaga Warna & Dieng Plateau Theater', category: 'Alam & Edukasi', duration: '2 Jam', ticketPrice: 22000, defaultChecked: true }
           ]
         },
         {
@@ -776,10 +780,10 @@
           city: 'Bandung',
           hotelRatePerNight: 525000,
           attractions: [
-            { id: 'bdg-1', name: 'Tangkuban Perahu', ticketPrice: 25000, defaultChecked: true },
-            { id: 'bdg-2', name: 'Farmhouse Susu Lembang', ticketPrice: 35000, defaultChecked: true },
-            { id: 'bdg-3', name: 'Kawah Putih Ciwidey', ticketPrice: 45000, defaultChecked: true },
-            { id: 'bdg-4', name: 'Saung Angklung Udjo', ticketPrice: 85000, defaultChecked: false }
+            { id: 'bdg-1', name: 'Taman Wisata Alam Tangkuban Perahu', category: 'Alam & Kawah', duration: '2 Jam', ticketPrice: 30000, defaultChecked: true },
+            { id: 'bdg-2', name: 'Farmhouse Susu Lembang', category: 'Taman & Keluarga', duration: '2 Jam', ticketPrice: 35000, defaultChecked: true },
+            { id: 'bdg-3', name: 'Kawah Putih Ciwidey', category: 'Alam & Fotografi', duration: '2.5 Jam', ticketPrice: 30000, defaultChecked: true },
+            { id: 'bdg-4', name: 'Saung Angklung Udjo', category: 'Seni & Budaya', duration: '2 Jam', ticketPrice: 90000, defaultChecked: false }
           ]
         },
         {
@@ -787,8 +791,8 @@
           city: 'Bogor & Puncak',
           hotelRatePerNight: 550000,
           attractions: [
-            { id: 'bgr-1', name: 'Taman Safari Indonesia Cisarua', ticketPrice: 230000, defaultChecked: true },
-            { id: 'bgr-2', name: 'Cimory Dairyland Puncak', ticketPrice: 45000, defaultChecked: true }
+            { id: 'bgr-1', name: 'Taman Safari Indonesia Cisarua', category: 'Satwa & Edukasi', duration: '4.5 Jam', ticketPrice: 240000, defaultChecked: true },
+            { id: 'bgr-2', name: 'Cimory Dairyland Puncak', category: 'Edukasi & Keluarga', duration: '2 Jam', ticketPrice: 45000, defaultChecked: true }
           ]
         },
         {
@@ -796,9 +800,9 @@
           city: 'Malang & Batu',
           hotelRatePerNight: 480000,
           attractions: [
-            { id: 'mlg-1', name: 'Jatim Park 2 / Batu Secret Zoo', ticketPrice: 140000, defaultChecked: true },
-            { id: 'mlg-2', name: 'Museum Angkut Batu', ticketPrice: 110000, defaultChecked: true },
-            { id: 'mlg-3', name: 'Taman Nasional Bromo + Jeep', ticketPrice: 165000, defaultChecked: false }
+            { id: 'mlg-1', name: 'Jawa Timur Park 2 / Batu Secret Zoo', category: 'Edukasi & Satwa', duration: '4 Jam', ticketPrice: 150000, defaultChecked: true },
+            { id: 'mlg-2', name: 'Museum Angkut Batu', category: 'Edukasi & Otomotif', duration: '3 Jam', ticketPrice: 120000, defaultChecked: true },
+            { id: 'mlg-3', name: 'Taman Nasional Bromo + Jeep Share', category: 'Alam & Sunrise', duration: '5 Jam', ticketPrice: 185000, defaultChecked: false }
           ]
         },
         {
@@ -806,9 +810,9 @@
           city: 'Bali',
           hotelRatePerNight: 500000,
           attractions: [
-            { id: 'bli-1', name: 'Tanah Lot Tabanan', ticketPrice: 30000, defaultChecked: true },
-            { id: 'bli-2', name: 'Garuda Wisnu Kencana (GWK)', ticketPrice: 125000, defaultChecked: true },
-            { id: 'bli-3', name: 'Desa Adat Penglipuran', ticketPrice: 25000, defaultChecked: true }
+            { id: 'bli-1', name: 'Tanah Lot Tabanan', category: 'Budaya & Pesisir', duration: '2 Jam', ticketPrice: 30000, defaultChecked: true },
+            { id: 'bli-2', name: 'Garuda Wisnu Kencana / GWK', category: 'Budaya & Landmark', duration: '2.5 Jam', ticketPrice: 125000, defaultChecked: true },
+            { id: 'bli-3', name: 'Desa Adat Penglipuran Bangli', category: 'Budaya & Desa Wisata', duration: '1.5 Jam', ticketPrice: 25000, defaultChecked: true }
           ]
         }
       ]
@@ -1040,12 +1044,17 @@
 
       container.innerHTML = dest.attractions.map(attr => {
         const checked = clientState.selectedAttractionIds.includes(attr.id);
+        const category = attr.category || 'Destinasi Wisata';
+        const duration = attr.duration || '2 Jam';
         return `
           <label class="cursor-pointer rounded-xl border p-3 flex items-start gap-2.5 transition-all ${checked ? 'border-teal-600 bg-teal-50/60' : 'border-slate-200 bg-white hover:border-slate-300'}">
             <input type="checkbox" value="${escapeHtml(attr.id)}" ${checked ? 'checked' : ''} onchange="toggleAttraction('${escapeHtml(attr.id)}')" class="mt-0.5 rounded text-teal-600 focus:ring-teal-500 w-4 h-4 accent-teal-600" />
             <div class="flex-1 min-w-0">
               <div class="text-xs sm:text-sm font-semibold text-slate-800 leading-snug">${escapeHtml(attr.name)}</div>
-              <div class="text-[11px] font-medium text-teal-700 mt-0.5">Tiket: ${formatRupiah(attr.ticketPrice)}/pax</div>
+              <div class="flex flex-wrap items-center gap-1.5 mt-1">
+                <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">${escapeHtml(category)}</span>
+                <span class="text-[11px] font-medium text-teal-700">&bull; Est. ${escapeHtml(duration)}</span>
+              </div>
             </div>
           </label>
         `;
@@ -1578,12 +1587,14 @@
               <button type="button" onclick="addAttraction(${dIdx})" class="text-xs font-bold text-teal-700 hover:text-teal-800">+ Tambah Objek Wisata</button>
             </div>
             ${dest.attractions.map((attr, aIdx) => `
-              <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 bg-white p-2.5 rounded-lg border border-slate-200">
-                <input type="text" value="${escapeHtml(attr.name)}" onchange="updateAttractionField(${dIdx}, ${aIdx}, 'name', this.value)" class="flex-1 text-xs sm:text-sm font-medium text-slate-800 border border-slate-200 rounded-md px-2.5 py-1.5" placeholder="Nama objek wisata" />
-                <div class="flex items-center gap-2">
+              <div class="grid grid-cols-1 sm:grid-cols-12 items-center gap-2 bg-white p-2.5 rounded-lg border border-slate-200">
+                <input type="text" value="${escapeHtml(attr.name)}" onchange="updateAttractionField(${dIdx}, ${aIdx}, 'name', this.value)" class="sm:col-span-5 text-xs sm:text-sm font-medium text-slate-800 border border-slate-200 rounded-md px-2.5 py-1.5" placeholder="Nama objek wisata" />
+                <input type="text" value="${escapeHtml(attr.category || 'Rekreasi & Keluarga')}" onchange="updateAttractionField(${dIdx}, ${aIdx}, 'category', this.value)" class="sm:col-span-3 text-xs text-slate-700 border border-slate-200 rounded-md px-2.5 py-1.5" placeholder="Kategori wisata" />
+                <input type="text" value="${escapeHtml(attr.duration || '2 Jam')}" onchange="updateAttractionField(${dIdx}, ${aIdx}, 'duration', this.value)" class="sm:col-span-2 text-xs text-slate-700 border border-slate-200 rounded-md px-2.5 py-1.5" placeholder="Durasi (mis. 2 Jam)" />
+                <div class="sm:col-span-2 flex items-center justify-end gap-1.5">
                   <span class="text-xs text-slate-400">Rp</span>
-                  <input type="number" step="5000" value="${attr.ticketPrice}" onchange="updateAttractionField(${dIdx}, ${aIdx}, 'ticketPrice', this.value)" class="w-28 text-xs sm:text-sm font-semibold text-slate-900 border border-slate-200 rounded-md px-2.5 py-1.5" />
-                  <button type="button" onclick="removeAttraction(${dIdx}, ${aIdx})" class="p-1.5 text-slate-400 hover:text-rose-600 rounded" title="Hapus objek wisata">
+                  <input type="number" step="5000" value="${attr.ticketPrice}" onchange="updateAttractionField(${dIdx}, ${aIdx}, 'ticketPrice', this.value)" class="w-full sm:w-24 text-xs sm:text-sm font-semibold text-slate-900 border border-slate-200 rounded-md px-2 py-1.5" title="Harga Tiket HPP (Hanya tampil di Admin)" />
+                  <button type="button" onclick="removeAttraction(${dIdx}, ${aIdx})" class="p-1 text-slate-400 hover:text-rose-600 rounded shrink-0" title="Hapus objek wisata">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
                   </button>
                 </div>
@@ -1644,6 +1655,8 @@
       dest.attractions.push({
         id: `${dest.id}-${Date.now()}`,
         name: 'Objek Wisata Baru',
+        category: 'Rekreasi & Keluarga',
+        duration: '2 Jam',
         ticketPrice: 25000,
         defaultChecked: false
       });
